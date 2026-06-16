@@ -4,3 +4,6 @@ data/
 *.tmp
 cloudflared.exe
 .DS_Store
+cookies.txt
+reg.txt
+*.txt
