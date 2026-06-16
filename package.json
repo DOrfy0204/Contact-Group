@@ -1,0 +1,13 @@
+{
+  "name": "contact-group-platform",
+  "version": "1.0.0",
+  "description": "Contact Group · Client & Pipeline Platform",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,3337 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)file:///C:/Users/do.orfy/Downloads/ContactGroup_System_14.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Group · Client &amp; Pipeline Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f9fafc;
+  --ink: #1a2332;
+  --ink-soft: #4a5568;
+  --ink-muted: #718096;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e0;
+  --primary: #1e40af;
+  --primary-soft: #dbeafe;
+  --primary-dark: #1e3a8a;
+  --green: #15803d;
+  --green-soft: #dcfce7;
+  --orange: #c2410c;
+  --orange-soft: #ffedd5;
+  --red: #b91c1c;
+  --red-soft: #fee2e2;
+  --purple: #6b21a8;
+  --purple-soft: #f3e8ff;
+  --yellow: #a16207;
+  --yellow-soft: #fef3c7;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(15,20,30,.06), 0 1px 2px rgba(15,20,30,.04);
+  --shadow-md: 0 4px 12px rgba(15,20,30,.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* LAYOUT */
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--primary-dark);
+  color: #cbd5e0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.brand {
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.brand-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.brand-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.nav { padding: 14px 0; flex: 1; }
+.nav-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #64748b;
+  padding: 12px 22px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 22px;
+  cursor: pointer;
+  color: #cbd5e0;
+  font-size: 13.5px;
+  border-left: 3px solid transparent;
+  transition: all 0.12s;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+.nav-item.active {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-left-color: #60a5fa;
+  font-weight: 500;
+}
+.nav-item .icon { width: 18px; opacity: 0.8; font-size: 15px; text-align: center; }
+.nav-item .badge {
+  margin-left: auto;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.sidebar-foot {
+  padding: 16px 22px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+}
+.sidebar-foot a { color: #60a5fa; cursor: pointer; }
+
+/* TOPBAR */
+.main-area { display: flex; flex-direction: column; overflow: hidden; }
+.topbar {
+  height: 60px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  flex-shrink: 0;
+}
+.topbar-title { font-size: 15px; font-weight: 600; }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.bell {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  display: grid; place-items: center;
+  font-size: 17px;
+  position: relative;
+}
+.bell:hover { background: var(--surface-alt); }
+.bell .count {
+  position: absolute; top: -3px; right: -3px;
+  background: #ef4444; color: #fff;
+  min-width: 18px; height: 18px;
+  border-radius: 9px;
+  font-size: 10px; font-weight: 700;
+  display: grid; place-items: center;
+  padding: 0 5px;
+}
+.user-chip {
+  display: flex; align-items: center; gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--surface);
+}
+.user-chip:hover { background: var(--surface-alt); }
+.avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 600;
+  flex-shrink: 0;
+}
+.user-chip .nm { font-size: 13px; font-weight: 500; }
+.user-chip .rl { font-size: 11px; color: var(--ink-muted); }
+
+/* MAIN */
+.main { padding: 26px 32px; overflow-y: auto; flex: 1; }
+.page-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 22px;
+}
+.page-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.page-sub { font-size: 13.5px; color: var(--ink-muted); margin-top: 4px; }
+.page-actions { display: flex; gap: 8px; align-items: center; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-alt); border-color: var(--ink-muted); }
+.btn-primary {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-success {
+  background: var(--green); color: #fff; border-color: var(--green);
+}
+.btn-success:hover { opacity: 0.9; }
+.btn-danger {
+  background: var(--red); color: #fff; border-color: var(--red);
+}
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 15px; font-weight: 600; margin-bottom: 14px;
+}
+.card-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 14px;
+}
+
+/* TABLE */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th {
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-alt);
+  white-space: nowrap;
+}
+.tbl td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.tbl tr { cursor: pointer; }
+.tbl tbody tr:hover { background: var(--surface-alt); }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tbl .name { font-weight: 500; }
+.tbl .muted { color: var(--ink-muted); }
+.tbl .small { font-size: 12px; }
+
+/* BADGES */
+.badge {
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-active { background: var(--green-soft); color: var(--green); }
+.badge-stagnant { background: var(--yellow-soft); color: var(--yellow); }
+.badge-good { background: var(--purple-soft); color: var(--purple); }
+.badge-neg { background: var(--primary-soft); color: var(--primary); }
+.badge-ext { background: var(--orange-soft); color: var(--orange); }
+.badge-hop { background: var(--red-soft); color: var(--red); }
+.badge-conv { background: var(--green-soft); color: var(--green); }
+.badge-lost { background: #f1f5f9; color: var(--ink-soft); }
+
+/* KPIs */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.kpi-label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--ink-muted); margin-bottom: 8px; font-weight: 600;
+}
+.kpi-value {
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.kpi-value .unit { font-size: 14px; color: var(--ink-muted); margin-left: 4px; font-weight: 500; }
+.kpi-sub { font-size: 12px; color: var(--ink-muted); margin-top: 6px; }
+
+/* GRIDS */
+.two-col { display: grid; grid-template-columns: 1fr 360px; gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* DEFINITION LIST */
+.dl { display: grid; grid-template-columns: 160px 1fr; gap: 10px 16px; font-size: 13px; }
+.dl dt { color: var(--ink-muted); font-size: 12px; padding-top: 1px; }
+.dl dd { color: var(--ink); font-weight: 500; }
+
+/* BANNER */
+.banner {
+  padding: 13px 18px;
+  border-radius: 6px;
+  border-left: 4px solid;
+  margin-bottom: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13.5px;
+}
+.banner-info { background: var(--primary-soft); border-color: var(--primary); color: #1e3a8a; }
+.banner-warn { background: var(--yellow-soft); border-color: var(--yellow); color: #713f12; }
+.banner-success { background: var(--green-soft); border-color: var(--green); color: #14532d; }
+.banner-danger { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+.banner b { font-weight: 700; }
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 16px; align-items: center;
+}
+.filter-bar input, .filter-bar select {
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-size: 13px;
+  font-family: inherit;
+  background: var(--surface);
+}
+.filter-bar input { min-width: 240px; }
+.filter-bar input:focus, .filter-bar select:focus {
+  outline: none; border-color: var(--primary);
+}
+
+/* FORM */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid.one { grid-template-columns: 1fr; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.field label .req { color: var(--red); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: var(--surface);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--primary);
+}
+.field textarea { resize: vertical; min-height: 90px; }
+.field .hint { font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
+
+/* MODAL */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(15,20,30,0.55);
+  z-index: 100;
+  display: grid; place-items: center;
+  padding: 20px;
+}
+.modal {
+  background: var(--surface);
+  border-radius: 10px;
+  width: 100%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+.modal-h {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-t { font-size: 17px; font-weight: 600; }
+.modal-x {
+  border: none; background: transparent;
+  font-size: 22px; cursor: pointer; color: var(--ink-muted);
+  line-height: 1;
+}
+.modal-b { padding: 22px; }
+.modal-f {
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+
+/* LOGIN */
+.login {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  padding: 20px;
+}
+.login-card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 36px 40px;
+  width: 460px;
+  max-width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.login-brand { font-size: 24px; font-weight: 700; }
+.login-sub { font-size: 12px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 24px; }
+.login-help {
+  background: #f0f9ff;
+  border-left: 3px solid var(--primary);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  margin-bottom: 22px;
+  color: #1e3a8a;
+}
+.user-pick {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--surface);
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  margin-bottom: 6px;
+  transition: all 0.12s;
+}
+.user-pick:hover { border-color: var(--primary); background: var(--primary-soft); }
+.user-pick .info { flex: 1; }
+.user-pick .n { font-size: 13.5px; font-weight: 500; }
+.user-pick .r { font-size: 11.5px; color: var(--ink-muted); }
+.user-list { max-height: 380px; overflow-y: auto; }
+
+/* MISC */
+.flex { display: flex; gap: 8px; align-items: center; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 22px; }
+.mb-2 { margin-bottom: 16px; }
+.muted { color: var(--ink-muted); }
+.small { font-size: 12px; }
+.right { text-align: right; }
+.center { text-align: center; }
+.hr { height: 1px; background: var(--line); margin: 18px 0; border: none; }
+.pill {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  margin: 2px 4px 2px 0;
+}
+.pill-gray { background: #f1f5f9; color: var(--ink-soft); }
+
+/* NOTIFICATION INBOX */
+.notif {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.notif:hover { background: var(--surface-alt); }
+.notif.unread { background: #f0f9ff; border-left: 3px solid var(--primary); padding-left: 15px; }
+.notif-sub { font-weight: 600; font-size: 13.5px; margin-bottom: 3px; }
+.notif-prev { color: var(--ink-muted); font-size: 12.5px; line-height: 1.5; }
+.notif-time { color: var(--ink-muted); font-size: 11px; margin-top: 6px; }
+
+.email-body {
+  background: var(--surface-alt);
+  border-radius: 6px;
+  padding: 18px 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  margin-top: 14px;
+}
+
+/* SCROLL */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+</style>
+</head>
+<body>
+
+<div id="app">
+    <div class="login">
+      <div class="login-card">
+        <div class="login-brand">Contact Group</div>
+        <div class="login-sub">Client &amp; Pipeline Platform</div>
+        <div class="login-help">Pick any user below to sign in. This is a demo — no password needed.</div>
+        <div class="user-list">
+          
+            <button class="user-pick" data-id="u_ceo">
+              <div class="avatar">HM</div>
+              <div class="info">
+                <div class="n">Hala Mansour</div>
+                <div class="r">CEO · Group</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_md">
+              <div class="avatar">KH</div>
+              <div class="info">
+                <div class="n">Karim Hatem</div>
+                <div class="r">MD · Group</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_hop">
+              <div class="avatar">DE</div>
+              <div class="info">
+                <div class="n">Dina El Sayed</div>
+                <div class="r">Head of Products · Group</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_rm1">
+              <div class="avatar">YF</div>
+              <div class="info">
+                <div class="n">Youssef Fahmy</div>
+                <div class="r">RM · FACT</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_rm2">
+              <div class="avatar">NA</div>
+              <div class="info">
+                <div class="n">Nour Abdel Aziz</div>
+                <div class="r">RM · FACT</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_rm3">
+              <div class="avatar">OK</div>
+              <div class="info">
+                <div class="n">Omar Khalil</div>
+                <div class="r">RM · LEASE</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_rm4">
+              <div class="avatar">RG</div>
+              <div class="info">
+                <div class="n">Rania Gamal</div>
+                <div class="r">RM · MORT</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_rm5">
+              <div class="avatar">TS</div>
+              <div class="info">
+                <div class="n">Tamer Saad</div>
+                <div class="r">RM · CRED</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_rm6">
+              <div class="avatar">MN</div>
+              <div class="info">
+                <div class="n">Mariam Naguib</div>
+                <div class="r">RM · INS</div>
+              </div>
+            </button>
+          
+            <button class="user-pick" data-id="u_rm7">
+              <div class="avatar">AS</div>
+              <div class="info">
+                <div class="n">Ahmed Sobhy</div>
+                <div class="r">RM · MOTOR</div>
+              </div>
+            </button>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================
+   DATA — built strictly from the user's description
+   ============================================================ */
+
+const STATE = {
+  userId: null,
+  page: 'login',
+  params: {},
+};
+
+// Data is loaded from the server after authentication (see loadState()).
+let COMPANIES = [], USERS = [], PRODUCTS = [], BUNDLES = [], CLIENTS = [], PIPELINE = [], NOTIFICATIONS = [];
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+const app = () => $('#app');
+
+const me = () => USERS.find(u => u.id === STATE.userId);
+const company = id => COMPANIES.find(c => c.id === id);
+const user = id => USERS.find(u => u.id === id);
+const product = id => PRODUCTS.find(p => p.id === id);
+const bundle = id => BUNDLES.find(b => b.id === id);
+const client = id => CLIENTS.find(c => c.id === id);
+const pipeline = id => PIPELINE.find(p => p.id === id);
+
+function initials(name) {
+  return name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+}
+function fmtMoney(n) {
+  if (n == null) return '—';
+  if (n >= 1_000_000) return 'EGP ' + (n/1_000_000).toFixed(2) + 'M';
+  if (n >= 1_000) return 'EGP ' + (n/1_000).toFixed(0) + 'K';
+  return 'EGP ' + n;
+}
+function fmtMoneyFull(n) {
+  return 'EGP ' + (n||0).toLocaleString('en-US');
+}
+function statusBadge(s) {
+  const map = {
+    'Active': 'badge-active',
+    'Stagnant': 'badge-stagnant',
+    'Good to Go': 'badge-good',
+    'First Meeting': 'badge-neg',
+    'Negotiation': 'badge-neg',
+    'Negotiation C1': 'badge-ext',
+    'Negotiation C2': 'badge-ext',
+    'Extend Negotiation': 'badge-ext',
+    'Pending HoP — Extend': 'badge-hop',
+    'Pending HoP — Done Deal': 'badge-hop',
+    'Pending HoP — Edit': 'badge-hop',
+    'Pending HoP — Delete': 'badge-hop',
+    'Pending HoP — Late Entry': 'badge-hop',
+    'Done Deal': 'badge-conv',
+    'Converted - Active Client': 'badge-conv',
+    'Closed - Lost': 'badge-lost',
+  };
+  return `<span class="badge ${map[s] || 'badge-lost'}">${s}</span>`;
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function go(page, params) {
+  STATE.page = page;
+  STATE.params = params || {};
+  paint();
+}
+
+function paint() {
+  if (STATE.page === 'login') {
+    app().innerHTML = renderLogin();
+    wireLogin();
+    return;
+  }
+  app().innerHTML = `
+    <div class="app">
+      ${renderSidebar()}
+      <div class="main-area">
+        ${renderTopbar()}
+        <div class="main">${renderPage()}</div>
+      </div>
+    </div>
+  `;
+  wireSidebar();
+}
+
+function renderPage() {
+  switch (STATE.page) {
+    case 'dashboard': return renderDashboard();
+    case 'ledger': return renderLedger();
+    case 'client-detail': return renderClientDetail(STATE.params.id);
+    case 'good-to-go': return renderGoodToGo();
+    case 'pipeline': return renderPipeline();
+    case 'pipeline-detail': return renderPipelineDetail(STATE.params.id);
+    case 'pipeline-new': return renderPipelineNew();
+    case 'companies': return renderCompanies();
+    case 'company-detail': return renderCompanyDetail(STATE.params.id);
+    case 'catalogue': return renderCatalogue();
+    case 'product-detail': return renderProductDetail(STATE.params.id);
+    case 'bundles': return renderBundles();
+    case 'bundle-detail': return renderBundleDetail(STATE.params.id);
+    case 'codes': return renderCodes();
+    case 'inbox': return renderInbox();
+    default: return '<div class="card">Page not found.</div>';
+  }
+}
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+function renderLogin() {
+  return `
+    <div class="login">
+      <div class="login-card auth-card">
+        <div class="login-brand">Contact Group</div>
+        <div class="login-sub">Client &amp; Pipeline Platform</div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="signin" id="tab-signin">Sign In</button>
+          <button class="auth-tab" data-tab="register" id="tab-register">Register</button>
+        </div>
+
+        <div id="auth-msg" class="auth-msg" style="display:none"></div>
+
+        <form id="signin-form" class="auth-form">
+          <label class="auth-field"><span>Username</span><input id="si-username" autocomplete="username" placeholder="e.g. y.fahmy"></label>
+          <label class="auth-field"><span>Password</span><input id="si-password" type="password" autocomplete="current-password" placeholder="Your password"></label>
+          <button type="submit" class="auth-submit">Sign In</button>
+        </form>
+
+        <form id="register-form" class="auth-form" style="display:none">
+          <label class="auth-field"><span>Full Name</span><input id="rg-name" placeholder="Your complete name"></label>
+          <label class="auth-field"><span>Username</span><input id="rg-username" placeholder="Min 3 characters"></label>
+          <label class="auth-field"><span>Email</span><input id="rg-email" type="email" placeholder="you@contactgroup.com"></label>
+          <label class="auth-field"><span>Department</span>
+            <select id="rg-dept">
+              <option value="FACT">Contact Factoring (FACT)</option>
+              <option value="LEASE">Contact Leasing (LEASE)</option>
+              <option value="MORT">Contact Mortgage (MORT)</option>
+              <option value="CRED">Contact Credit (CRED)</option>
+              <option value="INS">Contact Insurance (INS)</option>
+              <option value="MOTOR">Motor Care Services (MOTOR)</option>
+            </select>
+          </label>
+          <label class="auth-field"><span>Job Title</span><input id="rg-title" placeholder="e.g. Relationship Manager"></label>
+          <label class="auth-field"><span>Password</span><input id="rg-password" type="password" placeholder="8+ chars, 1 uppercase, 1 number"></label>
+          <label class="auth-field"><span>Confirm Password</span><input id="rg-confirm" type="password" placeholder="Re-enter password"></label>
+          <button type="submit" class="auth-submit">Create Account</button>
+        </form>
+
+        <div class="auth-demo">
+          <div class="auth-demo-title">Demo accounts · password <code>Contact@123</code></div>
+          <div class="auth-demo-grid">
+            <button class="demo-chip" data-u="h.mansour">Hala Mansour · CEO</button>
+            <button class="demo-chip" data-u="k.hatem">Karim Hatem · MD</button>
+            <button class="demo-chip" data-u="d.elsayed">Dina El Sayed · Head of Products</button>
+            <button class="demo-chip" data-u="y.fahmy">Youssef Fahmy · RM (FACT)</button>
+            <button class="demo-chip" data-u="o.khalil">Omar Khalil · RM (LEASE)</button>
+            <button class="demo-chip" data-u="r.gamal">Rania Gamal · RM (MORT)</button>
+          </div>
+          <div class="auth-demo-hint">Click a chip to auto-fill, then press Sign In.</div>
+        </div>
+      </div>
+    </div>
+    <style>
+      .auth-card { width: 380px; max-width: 92vw; }
+      .auth-tabs { display:flex; gap:6px; background:var(--surface-alt); padding:4px; border-radius:8px; margin:18px 0 14px; }
+      .auth-tab { flex:1; padding:9px 0; border:0; background:transparent; border-radius:6px; font-size:13.5px; font-weight:600; color:var(--ink-muted); cursor:pointer; font-family:inherit; }
+      .auth-tab.active { background:var(--surface); color:var(--primary); box-shadow:var(--shadow); }
+      .auth-form { display:flex; flex-direction:column; gap:12px; text-align:left; }
+      .auth-field { display:flex; flex-direction:column; gap:5px; }
+      .auth-field > span { font-size:12px; font-weight:600; color:var(--ink-soft); }
+      .auth-field input, .auth-field select { padding:10px 12px; border:1px solid var(--line-strong); border-radius:7px; font-size:13.5px; font-family:inherit; color:var(--ink); background:var(--surface); }
+      .auth-field input:focus, .auth-field select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-soft); }
+      .auth-submit { margin-top:4px; padding:11px 0; border:0; border-radius:7px; background:var(--primary); color:#fff; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
+      .auth-submit:hover { background:var(--primary-dark); }
+      .auth-msg { padding:10px 12px; border-radius:7px; font-size:13px; margin-bottom:12px; background:var(--red-soft); color:var(--red); text-align:left; }
+      .auth-msg.ok { background:var(--green-soft); color:var(--green); }
+      .auth-demo { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); text-align:left; }
+      .auth-demo-title { font-size:12px; color:var(--ink-muted); margin-bottom:10px; }
+      .auth-demo-title code { background:var(--surface-alt); padding:2px 6px; border-radius:4px; color:var(--ink); font-size:11.5px; }
+      .auth-demo-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+      .demo-chip { text-align:left; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface); font-size:11.5px; color:var(--ink-soft); cursor:pointer; font-family:inherit; }
+      .demo-chip:hover { border-color:var(--primary); color:var(--primary); background:var(--primary-soft); }
+      .auth-demo-hint { font-size:11px; color:var(--ink-muted); margin-top:8px; }
+    </style>
+  `;
+}
+function wireLogin() {
+  const msg = (text, ok) => { const e=$('#auth-msg'); if(!e) return; e.textContent=text; e.className='auth-msg'+(ok?' ok':''); e.style.display='block'; };
+  const hideMsg = () => { const e=$('#auth-msg'); if(e) e.style.display='none'; };
+
+  $$('.auth-tab').forEach(t => t.addEventListener('click', () => {
+    $$('.auth-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const tab = t.dataset.tab;
+    $('#signin-form').style.display   = tab==='signin'   ? 'flex' : 'none';
+    $('#register-form').style.display = tab==='register' ? 'flex' : 'none';
+    hideMsg();
+  }));
+
+  $$('.demo-chip').forEach(c => c.addEventListener('click', () => {
+    $('#tab-signin').click();
+    $('#si-username').value = c.dataset.u;
+    $('#si-password').value = 'Contact@123';
+  }));
+
+  async function submitAuth(url, body, btn) {
+    hideMsg();
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Please wait…'; }
+    try {
+      const r = await fetch(url, { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { msg(d.error || 'Something went wrong.'); return; }
+      await loadState();
+      go('dashboard');
+    } catch (e) {
+      msg('Network error. Please try again.');
+    } finally {
+      if (btn) { btn.disabled = false; if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+    }
+  }
+
+  $('#signin-form').addEventListener('submit', e => {
+    e.preventDefault();
+    submitAuth('/api/login', {
+      username: $('#si-username').value.trim(),
+      password: $('#si-password').value,
+    }, e.submitter);
+  });
+
+  $('#register-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if ($('#rg-password').value !== $('#rg-confirm').value) { msg('Passwords do not match.'); return; }
+    submitAuth('/api/register', {
+      name: $('#rg-name').value.trim(),
+      username: $('#rg-username').value.trim(),
+      email: $('#rg-email').value.trim(),
+      department: $('#rg-dept').value,
+      jobTitle: $('#rg-title').value.trim(),
+      password: $('#rg-password').value,
+      confirm: $('#rg-confirm').value,
+    }, e.submitter);
+  });
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+function renderSidebar() {
+  const u = me();
+  const isLeader = ['CEO','MD','Head of Products'].includes(u.role);
+  const isRm = u.role === 'RM';
+
+  const unread = NOTIFICATIONS.filter(n => n.to === u.id && !n.read).length;
+
+  return `
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">Contact Group</div>
+        <div class="brand-sub">Client & Pipeline Platform</div>
+      </div>
+      <div class="nav">
+        <div class="nav-label">Workspace</div>
+        <div class="nav-item ${STATE.page==='dashboard'?'active':''}" data-go="dashboard"><span class="icon">⌂</span>Dashboard</div>
+        <div class="nav-item ${STATE.page==='inbox'?'active':''}" data-go="inbox"><span class="icon">✉</span>Notifications${unread?`<span class="badge">${unread}</span>`:''}</div>
+
+        <div class="nav-label">Master Ledger</div>
+        <div class="nav-item ${STATE.page==='ledger'?'active':''}" data-go="ledger"><span class="icon">▦</span>All Merchants</div>
+        <div class="nav-item ${STATE.page==='good-to-go'?'active':''}" data-go="good-to-go"><span class="icon">↻</span>Good to Go List</div>
+
+        <div class="nav-label">Pipeline</div>
+        <div class="nav-item ${STATE.page==='pipeline'?'active':''}" data-go="pipeline"><span class="icon">▤</span>All Pipeline</div>
+        <div class="nav-item ${STATE.page==='pipeline-new'?'active':''}" data-go="pipeline-new"><span class="icon">+</span>New Entry</div>
+
+        <div class="nav-label">Reference</div>
+        <div class="nav-item ${STATE.page==='companies'?'active':''}" data-go="companies"><span class="icon">▥</span>Companies</div>
+        <div class="nav-item ${STATE.page==='catalogue'?'active':''}" data-go="catalogue"><span class="icon">▣</span>Product Catalogue</div>
+        <div class="nav-item ${STATE.page==='bundles'?'active':''}" data-go="bundles"><span class="icon">◫</span>Bundles</div>
+        <div class="nav-item ${STATE.page==='codes'?'active':''}" data-go="codes"><span class="icon">#</span>Code Catalogue</div>
+      </div>
+      <div class="sidebar-foot">
+        <a onclick="signOut()">Sign out</a>
+      </div>
+    </aside>
+  `;
+}
+function wireSidebar() {
+  $$('.nav-item').forEach(n => {
+    n.addEventListener('click', () => go(n.dataset.go));
+  });
+}
+function signOut() {
+  fetch('/api/logout', { method:'POST', credentials:'same-origin' }).finally(() => {
+    STATE.userId = null;
+    __dataLoaded = false;
+    __lastSavedJSON = null;
+    USERS = []; CLIENTS = []; PIPELINE = []; NOTIFICATIONS = [];
+    go('login');
+  });
+}
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+function renderTopbar() {
+  const u = me();
+  const unread = NOTIFICATIONS.filter(n => n.to === u.id && !n.read).length;
+  const titles = {
+    'dashboard': 'Dashboard',
+    'ledger': 'Master Client Ledger',
+    'client-detail': 'Client Profile',
+    'good-to-go': 'Good to Go List',
+    'pipeline': 'Pipeline',
+    'pipeline-detail': 'Pipeline Entry',
+    'pipeline-new': 'New Pipeline Entry',
+    'companies': 'Group Companies',
+    'company-detail': 'Company Profile',
+    'catalogue': 'Product Catalogue',
+    'product-detail': 'Product Details',
+    'bundles': 'Bundles',
+    'bundle-detail': 'Bundle Details',
+    'codes': 'Code Catalogue',
+    'inbox': 'Notifications',
+  };
+  return `
+    <div class="topbar">
+      <div class="topbar-title">${titles[STATE.page] || ''}</div>
+      <div class="topbar-actions">
+        <button class="bell" onclick="go('inbox')" title="Notifications">
+          ✉${unread ? `<span class="count">${unread}</span>` : ''}
+        </button>
+        <div class="user-chip" onclick="signOut()" title="Click to switch user">
+          <div class="avatar">${initials(u.name)}</div>
+          <div>
+            <div class="nm">${u.name}</div>
+            <div class="rl">${u.role}${u.companyId ? ' · ' + company(u.companyId).code : ''}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   DASHBOARD (role-aware)
+   ============================================================ */
+function renderDashboard() {
+  const u = me();
+  const isLeader = ['CEO','MD'].includes(u.role);
+  const isHoP = u.role === 'Head of Products';
+  const isRm = u.role === 'RM';
+
+  if (isLeader) return renderLeaderDash(u);
+  if (isHoP) return renderHopDash(u);
+  if (isRm) return renderRmDash(u);
+  return '';
+}
+
+function renderLeaderDash(u) {
+  const totalExp = CLIENTS.reduce((s,c) => s + c.exposure, 0);
+  const activePipe = PIPELINE.filter(p => !['Converted - Active Client','Closed - Lost'].includes(p.status));
+  const pipeValue = activePipe.reduce((s,p) => s + p.value, 0);
+  const goodToGo = [...CLIENTS.filter(c => c.status === 'Good to Go'), ...PIPELINE.filter(p => p.status === 'Good to Go')];
+  const unread = NOTIFICATIONS.filter(n => n.to === u.id && !n.read).length;
+  const stale = staleEntries(7);
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Welcome, ${u.name.split(' ')[0]}</div>
+        <div class="page-sub">Group-wide view across all Contact Group companies</div>
+      </div>
+    </div>
+
+    ${stale.length > 0 ? `
+      <div class="banner banner-warn">
+        <div style="flex:1">
+          <b>${stale.length} pipeline ${stale.length === 1 ? 'entry has' : 'entries have'} not been updated in 7+ days.</b>
+          Weekly reminders are normally sent automatically every Monday. You can trigger a manual run now.
+        </div>
+        <button class="btn btn-primary" onclick="runWeeklyReminders()">🔄 Run weekly reminder check</button>
+      </div>
+    ` : ''}
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Total Group Exposure</div>
+        <div class="kpi-value">${fmtMoney(totalExp)}</div>
+        <div class="kpi-sub">Across ${CLIENTS.length} active relationships</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Active Pipeline</div>
+        <div class="kpi-value">${activePipe.length}<span class="unit">deals</span></div>
+        <div class="kpi-sub">${fmtMoney(pipeValue)} total value</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Good to Go List</div>
+        <div class="kpi-value">${goodToGo.length}</div>
+        <div class="kpi-sub">Available for re-engagement</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Unread Alerts</div>
+        <div class="kpi-value">${unread}</div>
+        <div class="kpi-sub"><a onclick="go('inbox')" style="color:var(--primary);cursor:pointer">View inbox →</a></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Active pipeline — group-wide</div>
+          <a onclick="go('pipeline')" style="color:var(--primary);cursor:pointer;font-size:12px;font-weight:500">View all →</a>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Prospect</th><th>RM</th><th>Status</th><th class="num">Value</th></tr></thead>
+          <tbody>
+            ${activePipe.slice(0,6).map(p => `
+              <tr onclick="go('pipeline-detail',{id:'${p.id}'})">
+                <td class="name">${p.prospect}<div class="small muted">${p.industry}</div></td>
+                <td>${user(p.rmId).name}<div class="small muted">${company(p.companyId).code}</div></td>
+                <td>${statusBadge(p.status)}</td>
+                <td class="num">${fmtMoney(p.value)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Exposure by company</div>
+        ${COMPANIES.map(co => {
+          const exp = CLIENTS.filter(c => c.companyId === co.id).reduce((s,c) => s + c.exposure, 0);
+          const pct = (exp / totalExp * 100).toFixed(0);
+          return `
+            <div style="margin-bottom:14px">
+              <div class="flex-between" style="margin-bottom:5px">
+                <div style="font-weight:500;font-size:13px">${co.code}</div>
+                <div style="font-size:12px;color:var(--ink-muted)">${fmtMoney(exp)}</div>
+              </div>
+              <div style="height:7px;background:var(--surface-alt);border-radius:4px;overflow:hidden">
+                <div style="height:100%;width:${pct}%;background:var(--primary);border-radius:4px"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderRmDash(u) {
+  const myClients = CLIENTS.filter(c => c.rmId === u.id);
+  const myPipe = PIPELINE.filter(p => p.rmId === u.id);
+  const myExp = myClients.reduce((s,c) => s + c.exposure, 0);
+  const myYtd = myClients.reduce((s,c) => s + c.ytdSales, 0);
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Welcome, ${u.name.split(' ')[0]}</div>
+        <div class="page-sub">${company(u.companyId).name} · Your book at a glance</div>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="go('pipeline-new')">+ New pipeline entry</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">My Clients</div>
+        <div class="kpi-value">${myClients.length}</div>
+        <div class="kpi-sub">${myClients.filter(c => c.status==='Stagnant').length} stagnant</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">My Exposure</div>
+        <div class="kpi-value">${fmtMoney(myExp)}</div>
+        <div class="kpi-sub">YTD sales: ${fmtMoney(myYtd)}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Open Pipeline</div>
+        <div class="kpi-value">${myPipe.filter(p=>!['Converted - Active Client','Closed - Lost'].includes(p.status)).length}</div>
+        <div class="kpi-sub">${fmtMoney(myPipe.filter(p=>!['Converted - Active Client','Closed - Lost'].includes(p.status)).reduce((s,p)=>s+p.value,0))} value</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">My pipeline</div>
+          <a onclick="go('pipeline')" style="color:var(--primary);cursor:pointer;font-size:12px;font-weight:500">View all →</a>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Prospect</th><th>Status</th><th class="num">Value</th><th>Last update</th></tr></thead>
+          <tbody>
+            ${myPipe.length === 0 ? `<tr><td colspan="4" class="center muted" style="padding:30px">No pipeline entries yet. <a onclick="go('pipeline-new')" style="color:var(--primary);cursor:pointer">Create one →</a></td></tr>` :
+            myPipe.map(p => `
+              <tr onclick="go('pipeline-detail',{id:'${p.id}'})">
+                <td class="name">${p.prospect}<div class="small muted">${p.industry}</div></td>
+                <td>${statusBadge(p.status)}</td>
+                <td class="num">${fmtMoney(p.value)}</td>
+                <td class="muted small">${p.lastUpdate}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">My top clients</div>
+          <a onclick="go('ledger')" style="color:var(--primary);cursor:pointer;font-size:12px;font-weight:500">View all →</a>
+        </div>
+        ${myClients.sort((a,b)=>b.exposure-a.exposure).slice(0,5).map(c => `
+          <div onclick="go('client-detail',{id:'${c.id}'})" style="padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight:500;font-size:13px">${c.name}</div>
+                <div class="small muted">${c.industry} · ${statusBadge(c.status)}</div>
+              </div>
+              <div style="font-size:12.5px;font-weight:500">${fmtMoney(c.exposure)}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderHopDash(u) {
+  const pending = PIPELINE.filter(p => p.status && p.status.startsWith('Pending HoP'));
+  const stale = staleEntries(7);
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Head of Products · ${u.name.split(' ')[0]}</div>
+        <div class="page-sub">Approve extension requests, validate Done Deals, and review edits, deletions, and late entries</div>
+      </div>
+    </div>
+
+    ${stale.length > 0 ? `
+      <div class="banner banner-warn">
+        <div style="flex:1">
+          <b>${stale.length} pipeline ${stale.length === 1 ? 'entry has' : 'entries have'} not been updated in 7+ days.</b>
+          Weekly reminders are normally sent automatically every Monday. You can trigger a manual run now.
+        </div>
+        <button class="btn btn-primary" onclick="runWeeklyReminders()">🔄 Run weekly reminder check</button>
+      </div>
+    ` : ''}
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Pending Reviews</div>
+        <div class="kpi-value">${pending.length}</div>
+        <div class="kpi-sub">Awaiting your decision</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Active Pipeline (group)</div>
+        <div class="kpi-value">${PIPELINE.filter(p => !['Converted - Active Client','Closed - Lost'].includes(p.status)).length}</div>
+        <div class="kpi-sub">Total open deals</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Pipeline entries pending your review</div>
+      ${pending.length === 0 ? `<div class="center muted" style="padding:30px">No reviews pending right now.</div>` :
+      pending.map(p => `
+        <div onclick="go('pipeline-detail',{id:'${p.id}'})" style="padding:14px;border:1px solid var(--line);border-radius:6px;cursor:pointer;margin-bottom:10px">
+          <div class="flex-between" style="margin-bottom:8px">
+            <div>
+              <div style="font-weight:600">${p.prospect}</div>
+              <div class="small muted">${p.industry} · ${user(p.rmId).name} (${company(p.companyId).code})</div>
+            </div>
+            <div style="font-weight:500">${fmtMoney(p.value)}</div>
+          </div>
+          ${p.hopNote ? `<div class="small" style="background:var(--surface-alt);padding:10px;border-radius:5px;font-style:italic">"${p.hopNote}"</div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ============================================================
+   MASTER LEDGER
+   ============================================================ */
+let LEDGER_FILTER = { q: '', status: 'all', companyId: 'all' };
+function renderLedger() {
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Master Client Ledger</div>
+        <div class="page-sub">All clients across all group companies. Search before approaching to avoid duplicate outreach.</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input id="lq" type="text" placeholder="Search by client name…" value="${LEDGER_FILTER.q}">
+      <select id="ls">
+        <option value="all">All statuses</option>
+        <option value="Active" ${LEDGER_FILTER.status==='Active'?'selected':''}>Active</option>
+        <option value="Stagnant" ${LEDGER_FILTER.status==='Stagnant'?'selected':''}>Stagnant</option>
+        <option value="Good to Go" ${LEDGER_FILTER.status==='Good to Go'?'selected':''}>Good to Go</option>
+      </select>
+      <select id="lc">
+        <option value="all">All companies</option>
+        ${COMPANIES.map(c => `<option value="${c.id}" ${LEDGER_FILTER.companyId===c.id?'selected':''}>${c.code}</option>`).join('')}
+      </select>
+      <div id="lcount" class="small muted" style="margin-left:auto"></div>
+    </div>
+
+    <div class="card" style="padding:0">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Merchant Name</th>
+            <th>Code</th>
+            <th>Company</th>
+            <th>RM</th>
+            <th>Products</th>
+            <th>Status</th>
+            <th class="num">Exposure</th>
+            <th class="num">YTD Sales</th>
+          </tr>
+        </thead>
+        <tbody id="lbody"></tbody>
+      </table>
+    </div>
+  `;
+}
+
+function refreshLedger() {
+  const q = LEDGER_FILTER.q.toLowerCase();
+  const rows = CLIENTS.filter(c => {
+    if (LEDGER_FILTER.status !== 'all' && c.status !== LEDGER_FILTER.status) return false;
+    if (LEDGER_FILTER.companyId !== 'all' && c.companyId !== LEDGER_FILTER.companyId) return false;
+    if (q && !c.name.toLowerCase().includes(q) && !c.code.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  $('#lcount').textContent = `${rows.length} of ${CLIENTS.length} merchants`;
+  $('#lbody').innerHTML = rows.map(c => {
+    const rm = user(c.rmId);
+    return `
+      <tr onclick="go('client-detail',{id:'${c.id}'})">
+        <td class="name">${c.name}<div class="small muted">${c.industry}</div></td>
+        <td class="small" style="font-weight:500">${c.code}</td>
+        <td>${company(c.companyId).code}</td>
+        <td>${rm.name}<div class="small"><a href="mailto:${rm.email}" onclick="event.stopPropagation()" style="color:var(--primary);text-decoration:none">${rm.email}</a></div></td>
+        <td class="small">${c.productsSold.length}</td>
+        <td>${statusBadge(c.status)}</td>
+        <td class="num">${fmtMoney(c.exposure)}</td>
+        <td class="num">${fmtMoney(c.ytdSales)}</td>
+      </tr>
+    `;
+  }).join('') || `<tr><td colspan="8" class="center muted" style="padding:36px">No merchants match your filters.</td></tr>`;
+}
+
+/* CLIENT DETAIL with cross-company alignment */
+function renderClientDetail(id) {
+  const c = client(id);
+  if (!c) return '<div class="card">Client not found.</div>';
+  const u = me();
+  const rm = user(c.rmId);
+  const co = company(c.companyId);
+  const isMyClient = c.rmId === u.id;
+  const isOtherCompanyRm = u.role === 'RM' && u.companyId !== c.companyId;
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">${c.name}</div>
+        <div class="page-sub">${c.industry} · ${co.name} · Code <b>${c.code}</b></div>
+      </div>
+      <div class="page-actions">${statusBadge(c.status)}</div>
+    </div>
+
+    ${isOtherCompanyRm ? `
+      <div class="banner banner-info">
+        <div style="flex:1">
+          <b>Cross-company alignment required</b><br>
+          This client is managed by <b>${rm.name}</b> at ${co.name}. Before approaching this client to offer your services, you must request alignment with the existing RM.
+        </div>
+        <button class="btn btn-primary" onclick="requestAlignment('${c.id}')">Request Alignment</button>
+      </div>
+    ` : ''}
+
+    ${c.status === 'Stagnant' ? `
+      <div class="banner banner-warn">
+        <div><b>Client is stagnant.</b> No activity in 6 months. The RM has 30 days from the flag date to reactivate this client before it moves to the Good to Go list.</div>
+      </div>
+    ` : ''}
+
+    ${c.status === 'Good to Go' ? `
+      <div class="banner banner-info">
+        <div style="flex:1"><b>Released to Good to Go list.</b> Available for any RM in the group to re-engage. Re-engagement requires Head of Products approval.</div>
+        ${u.role === 'RM' ? `<button class="btn btn-primary" onclick="alert('Re-engagement request sent to Head of Products for approval.')">Request Re-engagement</button>` : ''}
+      </div>
+    ` : ''}
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Client information</div>
+        <dl class="dl">
+          <dt>Legal Name</dt><dd>${c.name}</dd>
+          <dt>Industry</dt><dd>${c.industry}</dd>
+          <dt>Client Code</dt><dd>${c.code}</dd>
+          <dt>Originating Company</dt><dd>${co.name}</dd>
+          <dt>Status</dt><dd>${statusBadge(c.status)}</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Relationship</div>
+        <dl class="dl">
+          <dt>Primary RM</dt><dd>${rm.name}</dd>
+          <dt>RM Email</dt><dd style="font-weight:400"><a href="mailto:${rm.email}" style="color:var(--primary);text-decoration:none">${rm.email}</a></dd>
+          <dt>Current Exposure</dt><dd>${fmtMoneyFull(c.exposure)}</dd>
+          <dt>YTD Sales</dt><dd>${fmtMoneyFull(c.ytdSales)}</dd>
+        </dl>
+        ${isMyClient && c.status !== 'Good to Go' ? `
+          <hr class="hr">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px">Actions</div>
+          <button class="btn" onclick="moveClientToGoodToGo('${c.id}')">Move to Good to Go</button>
+        ` : ''}
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <div class="card-title">Products sold</div>
+      ${c.productsSold.map(pid => {
+        const p = product(pid);
+        return `<div class="pill" style="cursor:pointer" onclick="go('product-detail',{id:'${pid}'})">${p.name} <span style="opacity:0.7">· ${p.category}</span></div>`;
+      }).join('')}
+    </div>
+
+    ${(u.role === 'RM' && u.companyId === c.companyId) ? `
+      <div class="card mt-2">
+        <div class="card-title">Suggested cross-sell from other group companies</div>
+        <div class="small muted mb-2">Products this client doesn't currently hold, available from your sister companies.</div>
+        ${(() => {
+          const owned = new Set(c.productsSold);
+          const suggestions = PRODUCTS.filter(p => !owned.has(p.id) && !p.offeredBy.includes(c.companyId)).slice(0,4);
+          return suggestions.map(p => `
+            <div class="flex-between" style="padding:10px 12px;border:1px solid var(--line);border-radius:5px;margin-bottom:6px">
+              <div>
+                <div style="font-weight:500">${p.name}</div>
+                <div class="small muted">${p.category} · Available from ${p.offeredBy.map(id => company(id).code).join(', ')}</div>
+              </div>
+              <div class="small muted">Refer to <b>${p.contact}</b></div>
+            </div>
+          `).join('');
+        })()}
+      </div>
+    ` : ''}
+  `;
+}
+
+function requestAlignment(clientId) {
+  const c = client(clientId);
+  const u = me();
+  const rm = user(c.rmId);
+  if (!confirm(`Send alignment request to ${rm.name} (${company(rm.companyId).code}) regarding ${c.name}?\n\n${rm.name} will be notified that you intend to approach this client and will coordinate with you before any direct contact.`)) return;
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(),
+    to: c.rmId,
+    subject: `[Alignment Request] ${u.name} requests alignment on ${c.name}`,
+    body: `${u.name} (${company(u.companyId).name}) has requested alignment regarding ${c.name}.\n\nThis client is in your book. ${u.name} would like to coordinate before any approach to discuss potential cross-company opportunities.\n\nPlease reach out to ${u.name} at ${u.email}.`,
+    time: 'just now', read: false, link: `client-detail/${clientId}`
+  });
+  alert(`Alignment request sent to ${rm.name}. They have been notified to coordinate with you before any approach.`);
+}
+
+/* GOOD TO GO LIST */
+function renderGoodToGo() {
+  const clients = CLIENTS.filter(c => c.status === 'Good to Go');
+  const pipes = PIPELINE
+    .filter(p => p.status === 'Good to Go')
+    .sort((a,b) => new Date(b.lastUpdate || 0) - new Date(a.lastUpdate || 0));
+  const u = me();
+  const canReengage = u.role === 'RM' || u.role === 'Head of Products';
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Good to Go List</div>
+        <div class="page-sub">Stagnant merchants and inactive pipeline entries available group-wide for re-engagement, sorted by most recent activity</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px;margin-bottom:12px">Existing merchants (${clients.length})</h3>
+    ${clients.length === 0 ? '<div class="card center muted" style="padding:30px">No merchants on the Good to Go list.</div>' : `
+      <div class="grid-2">
+        ${clients.map(c => `
+          <div class="card" onclick="go('client-detail',{id:'${c.id}'})" style="cursor:pointer">
+            <div class="flex-between mb-2">
+              <div>
+                <div style="font-weight:600;font-size:15px">${c.name}</div>
+                <div class="small muted">${c.industry}</div>
+              </div>
+              ${statusBadge(c.status)}
+            </div>
+            <dl class="dl" style="font-size:12px">
+              <dt>Originating</dt><dd>${company(c.companyId).code} · ${user(c.rmId).name}</dd>
+              <dt>RM Email</dt><dd style="font-weight:400"><a href="mailto:${user(c.rmId).email}" onclick="event.stopPropagation()" style="color:var(--primary);text-decoration:none">${user(c.rmId).email}</a></dd>
+              <dt>Historic Exposure</dt><dd>${fmtMoney(c.exposure)}</dd>
+              <dt>Products held</dt><dd>${c.productsSold.map(p => product(p).name).join(', ')}</dd>
+            </dl>
+          </div>
+        `).join('')}
+      </div>
+    `}
+
+    <h3 style="font-size:14px;margin:24px 0 12px">Pipeline entries on Good to Go (${pipes.length})</h3>
+    ${pipes.length === 0 ? '<div class="card center muted" style="padding:30px">No pipeline entries on Good to Go.</div>' : `
+      <div class="card" style="padding:0">
+        <table class="tbl">
+          <thead><tr><th>Prospect</th><th>Original RM</th><th>Company</th><th class="num">Value</th><th>Last update</th>${canReengage ? '<th>Action</th>' : ''}</tr></thead>
+          <tbody>
+            ${pipes.map(p => `
+              <tr>
+                <td class="name" onclick="go('pipeline-detail',{id:'${p.id}'})" style="cursor:pointer">${p.prospect}<div class="small muted">${p.industry}</div></td>
+                <td onclick="go('pipeline-detail',{id:'${p.id}'})" style="cursor:pointer">${user(p.rmId).name}<div class="small"><a href="mailto:${user(p.rmId).email}" onclick="event.stopPropagation()" style="color:var(--primary);text-decoration:none">${user(p.rmId).email}</a></div></td>
+                <td onclick="go('pipeline-detail',{id:'${p.id}'})" style="cursor:pointer">${company(p.companyId).code}</td>
+                <td class="num" onclick="go('pipeline-detail',{id:'${p.id}'})" style="cursor:pointer">${fmtMoney(p.value)}</td>
+                <td class="small muted" onclick="go('pipeline-detail',{id:'${p.id}'})" style="cursor:pointer">${p.lastUpdate}</td>
+                ${canReengage ? `<td><button class="btn btn-sm btn-primary" onclick="reactivatePipeline('${p.id}')">↻ Re-engage</button></td>` : ''}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `}
+  `;
+}
+
+/* ============================================================
+   PIPELINE
+   ============================================================
+   Stages: First Meeting → Negotiation → Negotiation C1 → Negotiation C2
+            → Extend Negotiation (HoP approval)
+            → Done Deal (HoP approval, contract upload, then converted)
+   Pending HoP states lock the entry from further edits.
+   Edit/Delete only by enteredBy user, and HoP-validated.
+   ============================================================ */
+
+const PIPELINE_STAGES = [
+  'First Meeting',
+  'Negotiation',
+  'Negotiation C1',
+  'Negotiation C2',
+  'Extend Negotiation',
+  'Done Deal',
+];
+
+// Stages that require HoP validation when set as new status
+const STAGES_REQUIRING_HOP = ['Extend Negotiation','Done Deal'];
+
+// Pipeline list — sorted by createdAt date desc (most recent first)
+function renderPipeline() {
+  const u = me();
+  const list = PIPELINE
+    .filter(p => !['Converted - Active Client','Closed - Lost'].includes(p.status))
+    .sort((a,b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Pipeline</div>
+        <div class="page-sub">Active negotiations across the group, sorted by date created. New entries automatically alert MD and CEO.</div>
+      </div>
+      <div class="page-actions"><button class="btn btn-primary" onclick="go('pipeline-new')">+ New entry</button></div>
+    </div>
+
+    <div class="card" style="padding:0">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Prospect</th>
+            <th>Industry</th>
+            <th>RM</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th class="num">Value</th>
+            <th>Created</th>
+            <th>Last update</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map(p => `
+            <tr onclick="go('pipeline-detail',{id:'${p.id}'})">
+              <td class="name">${p.prospect}</td>
+              <td class="small muted">${p.industry}</td>
+              <td>${user(p.rmId).name}<div class="small"><a href="mailto:${user(p.rmId).email}" onclick="event.stopPropagation()" style="color:var(--primary);text-decoration:none">${user(p.rmId).email}</a></div></td>
+              <td class="small" style="font-weight:500">${company(p.companyId).code}</td>
+              <td>${statusBadge(p.status)}</td>
+              <td class="num">${fmtMoney(p.value)}</td>
+              <td class="small muted">${p.createdAt || '—'}</td>
+              <td class="small muted">${p.lastUpdate}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderPipelineDetail(id) {
+  const p = pipeline(id);
+  if (!p) return '<div class="card">Entry not found.</div>';
+  const u = me();
+  const rm = user(p.rmId);
+  const co = company(p.companyId);
+  const enteredBy = user(p.enteredBy || p.rmId);
+
+  // Permissions
+  const isOriginalEntrant = (p.enteredBy || p.rmId) === u.id;
+  const isHop = u.role === 'Head of Products';
+  const isPendingHop = p.status && p.status.startsWith('Pending HoP');
+  const isLocked = isPendingHop;
+  const isClosed = ['Closed - Lost','Converted - Active Client','Done Deal'].includes(p.status);
+  const isGoodToGo = p.status === 'Good to Go';
+
+  // Pending edit / delete preview
+  const pendingEdit = p.pendingEdit;     // { changes: {...}, requestedAt }
+  const pendingDelete = p.pendingDelete; // { reason, requestedAt }
+
+  // Build banners
+  let banners = '';
+
+  // Interested flags from MD/CEO
+  if (p.interestedFlags && p.interestedFlags.length > 0) {
+    const names = p.interestedFlags.map(f => `${user(f.userId)?.name || 'Unknown'} (${user(f.userId)?.role || ''})`).join(', ');
+    banners += `<div class="banner banner-success">
+      <div><b>🎯 Flagged as Potential Client.</b> ${names} expressed interest in joining the visit.${p.interestedFlags.length > 1 ? '' : ''}<br><span class="small muted" style="font-weight:400">RM should coordinate with them before the visit date (${p.visitDate || '—'}).</span></div>
+    </div>`;
+  }
+
+  if (pendingEdit) {
+    banners += `<div class="banner banner-warn">
+      <div><b>Edit pending Head of Products approval.</b> ${enteredBy.name} requested changes to this entry.${isHop ? ` Review the proposed changes below.` : ''}</div>
+    </div>`;
+  }
+  if (pendingDelete) {
+    banners += `<div class="banner banner-danger">
+      <div><b>Deletion pending Head of Products approval.</b> ${enteredBy.name} requested deletion. Reason: <i>"${pendingDelete.reason}"</i></div>
+    </div>`;
+  }
+  if (p.status === 'Pending HoP — Extend') {
+    banners += `<div class="banner banner-warn">
+      <div><b>Extension request pending HoP approval.</b><br><i>"${p.extendDetails || ''}"</i>${p.uploadedDoc ? `<br><b>Attachment:</b> 📎 ${p.uploadedDoc}` : ''}</div>
+    </div>`;
+  }
+  if (p.status === 'Pending HoP — Done Deal') {
+    banners += `<div class="banner banner-success">
+      <div><b>Done Deal pending HoP approval.</b><br><b>Sold products:</b> ${p.doneDetails || ''}<br>${p.uploadedDoc ? `<b>Signed contract:</b> 📎 ${p.uploadedDoc}` : '<i>No contract attached</i>'}</div>
+    </div>`;
+  }
+  if (p.status === 'Pending HoP — Late Entry' && p.lateEntry) {
+    banners += `<div class="banner banner-warn">
+      <div><b>Late entry pending HoP approval.</b> This entry was created AFTER the visit date (${p.visitDate}) — entries should be created before the visit.<br>
+      <b>Reason given:</b> <i>"${p.lateEntry.reason}"</i><br>
+      <b>Closure date claimed:</b> ${p.lateEntry.closureDate}<br>
+      ${p.lateEntry.minutes ? `<b>Minutes provided:</b> "${p.lateEntry.minutes}"` : ''}
+      ${p.lateEntry.callReport ? `<br><b>Call report:</b> 📎 ${p.lateEntry.callReport}` : ''}
+      </div>
+    </div>`;
+  }
+  if (isGoodToGo) {
+    banners += `<div class="banner banner-info">
+      <div><b>This entry is on the Good to Go list.</b> No update was made within the lifecycle window. Any RM may now request to re-engage. MD and CEO have been notified.</div>
+    </div>`;
+  }
+
+  // Meeting outcome prompt — visit date has passed but no outcome recorded yet
+  // Only the entrant or responsible RM can record it
+  const visitPassed = p.visitDate && new Date(p.visitDate) < new Date(new Date().toDateString());
+  const needsOutcome = visitPassed && !p.meetingOutcome && !p.lateEntry && !isGoodToGo && !isClosed;
+  const canRecordOutcome = needsOutcome && (u.id === (p.enteredBy || p.rmId) || u.id === p.rmId);
+  if (needsOutcome) {
+    banners += `<div class="banner banner-warn">
+      <div style="flex:1">
+        <b>Visit date has passed — meeting outcome not yet recorded.</b><br>
+        Please enter the closure date and minutes of meeting, or upload a call report.
+      </div>
+      ${canRecordOutcome ? `<button class="btn btn-primary" onclick="openMeetingOutcomeModal('${p.id}')">Record outcome</button>` : ''}
+    </div>`;
+  }
+  // Show recorded meeting outcome
+  if (p.meetingOutcome && !p.lateEntry) {
+    banners += `<div class="banner banner-success">
+      <div><b>Meeting outcome recorded ${p.meetingOutcome.recordedAt}.</b><br>
+      <b>Closure date:</b> ${p.meetingOutcome.closureDate}<br>
+      ${p.meetingOutcome.minutes ? `<b>Minutes:</b> <i>"${p.meetingOutcome.minutes}"</i>` : ''}
+      ${p.meetingOutcome.callReport ? `<br><b>Call report:</b> 📎 ${p.meetingOutcome.callReport}` : ''}
+      </div>
+    </div>`;
+  }
+
+  // Status dropdown — only for original entrant, only when not locked / closed / good-to-go
+  const canChangeStatus = isOriginalEntrant && !isLocked && !isClosed && !isGoodToGo;
+  const canEdit = isOriginalEntrant && !isLocked && !isClosed && !isGoodToGo;
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">${p.prospect}</div>
+        <div class="page-sub">${p.industry} · RM ${rm.name} · ${co.name} · Entered by ${enteredBy.name}</div>
+      </div>
+      <div class="page-actions">${statusBadge(p.status)}</div>
+    </div>
+
+    ${banners}
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Negotiation details</div>
+        <dl class="dl">
+          <dt>Prospect</dt><dd>${p.prospect}</dd>
+          <dt>Industry</dt><dd>${p.industry}</dd>
+          <dt>Products of interest</dt><dd>${p.productsOfInterest.length ? p.productsOfInterest.map(id => product(id).name).join(', ') : '—'}</dd>
+          <dt>Expected deal value</dt><dd>${fmtMoneyFull(p.value)}</dd>
+          <dt>Expected close date</dt><dd>${p.expectedClose}</dd>
+          <dt>Visit date</dt><dd>${p.visitDate || '—'}${p.visitDate && new Date(p.visitDate) < new Date(new Date().toDateString()) && !p.meetingOutcome ? ' <span class="small" style="color:var(--orange)">· past — outcome not recorded</span>' : ''}</dd>
+          <dt>Attendees</dt><dd>${p.attendees && p.attendees.length ? p.attendees.map(uid => user(uid)?.name).filter(Boolean).join(', ') : '—'}</dd>
+          <dt>Negotiation summary</dt><dd style="font-weight:400;font-style:italic">${p.summary}</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lifecycle</div>
+        <dl class="dl">
+          <dt>Created</dt><dd>${p.createdAt || '—'}</dd>
+          <dt>Last update</dt><dd>${p.lastUpdate}</dd>
+          <dt>Entered by</dt><dd>${enteredBy.name}<div class="small"><a href="mailto:${enteredBy.email}" style="color:var(--primary);text-decoration:none">${enteredBy.email}</a></div></dd>
+          <dt>Responsible RM</dt><dd>${rm.name}<div class="small"><a href="mailto:${rm.email}" style="color:var(--primary);text-decoration:none">${rm.email}</a></div></dd>
+          <dt>Company</dt><dd>${co.name}</dd>
+          <dt>Current status</dt><dd>${statusBadge(p.status)}</dd>
+        </dl>
+
+        <hr class="hr">
+
+        ${canChangeStatus ? `
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">Update status</div>
+          <div class="flex" style="gap:8px;align-items:center">
+            <select id="stageSel" style="flex:1;padding:8px 10px;border:1px solid var(--line-strong);border-radius:5px;font-size:13px;font-family:inherit">
+              ${PIPELINE_STAGES.map(s => `<option value="${s}" ${s === p.status ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button class="btn btn-primary" onclick="changeStage('${p.id}')">Apply</button>
+          </div>
+          <div class="hint small muted" style="margin-top:6px">Stages "Extend Negotiation" and "Done Deal" require Head of Products approval and supporting details.</div>
+        ` : ''}
+
+        ${isLocked ? `
+          <div class="small muted">Entry is locked while a Head of Products review is pending.</div>
+        ` : ''}
+
+        ${isPendingHop && isHop ? `
+          <hr class="hr">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px">Head of Products review</div>
+          <div class="flex" style="flex-wrap:wrap;gap:8px">
+            ${p.status === 'Pending HoP — Extend' ? `
+              <button class="btn btn-success" onclick="hopApproveExtend('${p.id}')">Approve extension</button>
+              <button class="btn btn-danger" onclick="hopReject('${p.id}','extend')">Reject — close entry</button>
+            ` : ''}
+            ${p.status === 'Pending HoP — Done Deal' ? `
+              <button class="btn btn-success" onclick="hopApproveDone('${p.id}')">Approve & convert to merchant</button>
+              <button class="btn btn-danger" onclick="hopReject('${p.id}','done')">Reject — return to Negotiation</button>
+            ` : ''}
+            ${p.status === 'Pending HoP — Late Entry' ? `
+              <button class="btn btn-success" onclick="hopApproveLateEntry('${p.id}')">Approve late entry</button>
+              <button class="btn btn-danger" onclick="hopRejectLateEntry('${p.id}')">Reject — discard entry</button>
+            ` : ''}
+            ${p.status === 'Pending HoP — Edit' ? `
+              <button class="btn btn-success" onclick="hopApproveEdit('${p.id}')">Approve edits</button>
+              <button class="btn btn-danger" onclick="hopRejectEdit('${p.id}')">Reject edits</button>
+            ` : ''}
+            ${p.status === 'Pending HoP — Delete' ? `
+              <button class="btn btn-danger" onclick="hopApproveDelete('${p.id}')">Approve — delete permanently</button>
+              <button class="btn" onclick="hopRejectDelete('${p.id}')">Reject — keep entry</button>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        ${(canEdit) ? `
+          <hr class="hr">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px">Manage entry</div>
+          <div class="flex" style="gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="openEditModal('${p.id}')">Edit details</button>
+            <button class="btn btn-danger" onclick="requestDelete('${p.id}')">Request delete</button>
+          </div>
+          <div class="hint small muted" style="margin-top:6px">Edit and delete require Head of Products approval before they take effect. Only the person who entered this record (${enteredBy.name}) can request edits or deletion.</div>
+        ` : ''}
+
+        ${(() => {
+          // Express Interest section — only visible to MD/CEO, when entry is not closed/locked, and the visit hasn't passed
+          const isLeader = u.role === 'MD' || u.role === 'CEO';
+          if (!isLeader) return '';
+          if (isClosed || isLocked || isGoodToGo) return '';
+          const alreadyFlagged = p.interestedFlags && p.interestedFlags.some(f => f.userId === u.id);
+          return `
+            <hr class="hr">
+            <div style="font-size:13px;font-weight:600;margin-bottom:10px">Leadership engagement</div>
+            ${alreadyFlagged ? `
+              <div class="flex" style="gap:8px;flex-wrap:wrap;align-items:center">
+                <span class="small" style="color:var(--green);font-weight:500">✓ You've flagged this as a potential client</span>
+                <button class="btn btn-sm" onclick="unflagInterest('${p.id}')">Unflag</button>
+              </div>
+              <div class="hint small muted" style="margin-top:6px">The RM has been notified to coordinate with you before the visit on ${p.visitDate || '—'}.</div>
+            ` : `
+              <button class="btn btn-success" onclick="flagInterest('${p.id}')">🎯 I'm interested — flag as potential client</button>
+              <div class="hint small muted" style="margin-top:6px">Notifies the RM, the entrant, the Head of Products, and other group leaders. The RM will coordinate with you before the visit.</div>
+            `}
+          `;
+        })()}
+
+        ${pendingEdit && isHop ? `
+          <hr class="hr">
+          <div style="font-size:13px;font-weight:600;margin-bottom:8px">Proposed changes</div>
+          <div style="background:var(--surface-alt);padding:12px;border-radius:5px;font-size:12.5px">
+            ${Object.entries(pendingEdit.changes).map(([k,v]) => `
+              <div style="padding:4px 0;border-bottom:1px dashed var(--line)">
+                <div class="small muted" style="text-transform:uppercase;letter-spacing:0.04em;font-size:10px">${k}</div>
+                <div style="display:flex;gap:8px;align-items:center"><span style="text-decoration:line-through;color:var(--ink-muted)">${pendingEdit.previous[k] || '—'}</span><span style="color:var(--green)">→</span><span style="font-weight:500">${v || '—'}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <div class="flex-between" style="margin-bottom:12px">
+        <div class="card-title" style="margin:0">Attachments</div>
+        ${!isClosed ? `
+          <div>
+            <input type="file" id="att-file-${p.id}" style="display:none" onchange="uploadAttachment('${p.id}', this)" accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png">
+            <button class="btn btn-primary" onclick="document.getElementById('att-file-${p.id}').click()">📎 Upload document</button>
+          </div>
+        ` : ''}
+      </div>
+      ${(p.attachments && p.attachments.length > 0) ? `
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${p.attachments.map(att => `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surface-alt);border:1px solid var(--line);border-radius:5px">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
+                <div style="font-size:18px">📎</div>
+                <div style="min-width:0;flex:1">
+                  <div style="font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${att.fileName}</div>
+                  <div class="small muted">Uploaded by ${user(att.uploadedBy)?.name || 'Unknown'} on ${att.uploadedAt}${att.note ? ` · "${att.note}"` : ''}</div>
+                </div>
+              </div>
+              ${att.uploadedBy === u.id || isHop ? `
+                <button class="btn btn-sm btn-danger" onclick="removeAttachment('${p.id}', '${att.id}')" style="margin-left:8px">Remove</button>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="small muted" style="padding:14px 0;text-align:center">No documents attached yet${!isClosed ? '. Click "Upload document" to add supporting files (contracts, proposals, correspondence, etc.).' : '.'}</div>
+      `}
+    </div>
+  `;
+}
+
+/* Pipeline action handlers (full lifecycle + HoP validation) */
+
+// Attachments — general document uploads at any time on a pipeline entry.
+// No approval gate; entrant, responsible RM, or HoP can upload.
+function uploadAttachment(pipelineId, inputEl) {
+  const p = pipeline(pipelineId);
+  if (!p) return;
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const note = prompt(`Add a short description for "${file.name}" (optional, helps reviewers find it later):`);
+  if (note === null) {
+    // User cancelled the prompt — abort the upload
+    inputEl.value = '';
+    return;
+  }
+  if (!p.attachments) p.attachments = [];
+  p.attachments.push({
+    id: 'att_' + Date.now(),
+    fileName: file.name,
+    note: (note || '').trim(),
+    uploadedBy: me().id,
+    uploadedAt: todayLabel(),
+  });
+  p.lastUpdate = todayLabel();
+  inputEl.value = '';
+  alert(`"${file.name}" attached.`);
+  paint();
+}
+
+function removeAttachment(pipelineId, attId) {
+  const p = pipeline(pipelineId);
+  if (!p || !p.attachments) return;
+  const att = p.attachments.find(a => a.id === attId);
+  if (!att) return;
+  if (!confirm(`Remove attachment "${att.fileName}"?`)) return;
+  p.attachments = p.attachments.filter(a => a.id !== attId);
+  p.lastUpdate = todayLabel();
+  paint();
+}
+
+// Change stage from dropdown — gates last two stages through HoP
+function changeStage(id) {
+  const p = pipeline(id);
+  const newStage = $('#stageSel').value;
+  if (newStage === p.status) return;
+
+  if (newStage === 'Extend Negotiation') {
+    return openExtendModal(id);
+  }
+  if (newStage === 'Done Deal') {
+    return openDoneDealModal(id);
+  }
+
+  const oldStage = p.status;
+  p.status = newStage;
+  p.lastUpdate = todayLabel();
+  alert(`Status updated to "${newStage}".`);
+  paint();
+}
+
+// Helper: today as label
+function todayLabel() {
+  return new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+}
+
+// Open the Extend Negotiation modal — requires details + optional doc upload
+function openExtendModal(id) {
+  const p = pipeline(id);
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-h">
+        <div class="modal-t">Extend Negotiation — submit for HoP approval</div>
+        <button class="modal-x" onclick="this.closest('.modal-bg').remove()">×</button>
+      </div>
+      <div class="modal-b">
+        <div class="banner banner-warn mb-2">
+          <div><b>This stage requires Head of Products approval.</b> Provide a clear reason for extending and (optionally) upload supporting evidence.</div>
+        </div>
+        <div class="field">
+          <label>Reason for extending <span class="req">*</span></label>
+          <textarea id="extDetails" placeholder="Why does this negotiation need more time? What is the next concrete step?"></textarea>
+        </div>
+        <div class="field mt-2">
+          <label>Supporting document (optional)</label>
+          <input type="file" id="extDoc" accept=".pdf,.docx,.jpg,.png">
+          <div class="hint">PDF, Word, or image. The file is referenced by name only in this prototype.</div>
+        </div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" onclick="this.closest('.modal-bg').remove()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitExtend('${id}')">Submit for HoP approval</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+function submitExtend(id) {
+  const det = $('#extDetails').value.trim();
+  if (det.length < 10) { alert('Please provide a clear reason (at least 10 characters).'); return; }
+  const fileEl = $('#extDoc');
+  const fileName = fileEl.files && fileEl.files[0] ? fileEl.files[0].name : null;
+  const p = pipeline(id);
+  p.status = 'Pending HoP — Extend';
+  p.extendDetails = det;
+  p.uploadedDoc = fileName;
+  p.lastUpdate = todayLabel();
+  // Notify HoP
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(),
+    to: 'u_hop',
+    subject: `[Action Required] Extend Negotiation — ${p.prospect}`,
+    body: `${user(p.enteredBy || p.rmId).name} has requested an extension on ${p.prospect}.\n\nReason:\n"${det}"\n\nSupporting document: ${fileName || 'None attached'}\n\nPlease review and approve or reject.`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  document.querySelector('.modal-bg')?.remove();
+  alert('Submitted for Head of Products approval. Entry locked until decision.');
+  paint();
+}
+
+function openDoneDealModal(id) {
+  const p = pipeline(id);
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-h">
+        <div class="modal-t">Done Deal — submit for HoP approval</div>
+        <button class="modal-x" onclick="this.closest('.modal-bg').remove()">×</button>
+      </div>
+      <div class="modal-b">
+        <div class="banner banner-success mb-2">
+          <div><b>Mark this deal as done.</b> List the products sold and upload the signed contract. Head of Products will validate, then the merchant is added to the Master Ledger automatically.</div>
+        </div>
+        <div class="field">
+          <label>Sold products and final terms <span class="req">*</span></label>
+          <textarea id="dnDetails" placeholder="Which products did the client buy? Final value? Any commercial notes?"></textarea>
+        </div>
+        <div class="field mt-2">
+          <label>Signed contract <span class="req">*</span></label>
+          <input type="file" id="dnDoc" accept=".pdf,.docx,.jpg,.png">
+          <div class="hint">A signed PDF or scanned image is required for HoP validation.</div>
+        </div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" onclick="this.closest('.modal-bg').remove()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitDone('${id}')">Submit for HoP approval</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+function submitDone(id) {
+  const det = $('#dnDetails').value.trim();
+  const fileEl = $('#dnDoc');
+  const fileName = fileEl.files && fileEl.files[0] ? fileEl.files[0].name : null;
+  if (det.length < 10) { alert('Please describe the sold products (at least 10 characters).'); return; }
+  if (!fileName) { alert('A signed contract is required.'); return; }
+  const p = pipeline(id);
+  p.status = 'Pending HoP — Done Deal';
+  p.doneDetails = det;
+  p.uploadedDoc = fileName;
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(),
+    to: 'u_hop',
+    subject: `[Action Required] Done Deal validation — ${p.prospect}`,
+    body: `${user(p.enteredBy || p.rmId).name} has marked ${p.prospect} as Done Deal.\n\nSold products / final terms:\n"${det}"\n\nSigned contract: ${fileName}\n\nPlease validate and approve to add to the Master Ledger.`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  document.querySelector('.modal-bg')?.remove();
+  alert('Submitted for Head of Products approval. After approval the deal will be added to the Master Ledger automatically.');
+  paint();
+}
+
+// HoP approves extension request
+function hopApproveExtend(id) {
+  const p = pipeline(id);
+  if (!confirm(`Approve extension for "${p.prospect}"?`)) return;
+  p.status = 'Negotiation C2';
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: p.enteredBy || p.rmId,
+    subject: `[HoP Approved] Extension granted: ${p.prospect}`,
+    body: `Head of Products has approved your extension request on ${p.prospect}.\n\nThe entry has been moved to "Negotiation C2".`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  alert('Approved. RM has been notified.');
+  paint();
+}
+
+// HoP approves Done Deal — converts to merchant
+function hopApproveDone(id) {
+  const p = pipeline(id);
+  const co = company(p.companyId);
+  const nextNum = String(CLIENTS.filter(c => c.companyId === p.companyId).length + 1).padStart(3, '0');
+  const newCode = `${co.code}-${nextNum}`;
+  if (!confirm(`Approve Done Deal for "${p.prospect}"?\n\nA new merchant will be created with code ${newCode}.`)) return;
+  const newClient = {
+    id: 'c_' + Date.now(),
+    name: p.prospect,
+    code: newCode,
+    companyId: p.companyId,
+    rmId: p.rmId,
+    exposure: p.value,
+    ytdSales: 0,
+    productsSold: p.productsOfInterest.slice(),
+    status: 'Active',
+    industry: p.industry,
+  };
+  CLIENTS.push(newClient);
+  p.status = 'Done Deal';
+  p.lastUpdate = todayLabel();
+  ['u_md','u_ceo'].forEach(rid => {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_' + rid, to: rid,
+      subject: `[Merchant Onboarded] ${p.prospect} — ${newCode}`,
+      body: `Head of Products has validated a Done Deal. ${p.prospect} is now an active merchant in the Master Ledger.\n\nCode: ${newCode}\nResponsible RM: ${user(p.rmId).name}\nCompany: ${co.name}\nExposure: ${fmtMoneyFull(p.value)}`,
+      time: 'just now', read: false, link: `client-detail/${newClient.id}`
+    });
+  });
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now() + '_rm', to: p.enteredBy || p.rmId,
+    subject: `[HoP Approved] Done Deal: ${p.prospect}`,
+    body: `Head of Products has approved your Done Deal submission on ${p.prospect}.\n\nThe merchant has been added to the Master Ledger with code ${newCode}.`,
+    time: 'just now', read: false, link: `client-detail/${newClient.id}`
+  });
+  alert(`Approved. ${newCode} created. RM, MD, and CEO notified.`);
+  go('client-detail', { id: newClient.id });
+}
+
+// HoP rejects extension or done-deal
+function hopReject(id, kind) {
+  const reason = prompt(`Reason for rejection:`);
+  if (!reason) return;
+  const p = pipeline(id);
+  if (kind === 'extend') {
+    p.status = 'Closed - Lost';
+    p.lostReason = `HoP rejected extension: ${reason}`;
+  } else {
+    p.status = 'Negotiation';
+    p.doneDetails = null;
+  }
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: p.enteredBy || p.rmId,
+    subject: `[HoP Rejected] ${p.prospect}`,
+    body: `Head of Products has rejected your ${kind === 'extend' ? 'extension' : 'Done Deal'} request on ${p.prospect}.\n\nReason:\n"${reason}"\n\n${kind === 'extend' ? 'The entry has been closed.' : 'The entry has been returned to Negotiation status.'}`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  alert('Rejected. RM has been notified.');
+  paint();
+}
+
+/* MEETING OUTCOME — recorded after the visit date passes */
+function openMeetingOutcomeModal(id) {
+  const p = pipeline(id);
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-h">
+        <div class="modal-t">Record meeting outcome — ${p.prospect}</div>
+        <button class="modal-x" onclick="this.closest('.modal-bg').remove()">×</button>
+      </div>
+      <div class="modal-b">
+        <div class="banner banner-info mb-2">
+          <div>The visit date <b>${p.visitDate}</b> has passed. Please record what happened so the entry stays current.</div>
+        </div>
+        <div class="field">
+          <label>Closure date achieved <span class="req">*</span></label>
+          <input id="mo-closure" type="date">
+          <div class="hint">When was the deal closed (or expected closure if still open)?</div>
+        </div>
+        <div class="field mt-2">
+          <label>Minutes of meeting <span class="req">(or upload call report below)</span></label>
+          <textarea id="mo-minutes" placeholder="Decisions taken, action items, next steps"></textarea>
+        </div>
+        <div class="field mt-2">
+          <label>Call report (optional if minutes provided)</label>
+          <input type="file" id="mo-doc" accept=".pdf,.docx,.jpg,.png">
+          <div class="hint">PDF / Word / image. Required if minutes are not provided.</div>
+        </div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" onclick="this.closest('.modal-bg').remove()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveMeetingOutcome('${id}')">Save outcome</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+function saveMeetingOutcome(id) {
+  const closure = $('#mo-closure').value;
+  const minutes = $('#mo-minutes').value.trim();
+  const fileEl = $('#mo-doc');
+  const fileName = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0].name : null;
+  if (!closure) { alert('A closure date is required.'); return; }
+  if (!minutes && !fileName) { alert('Please provide minutes of meeting OR upload a call report.'); return; }
+  const p = pipeline(id);
+  p.meetingOutcome = {
+    closureDate: closure,
+    minutes,
+    callReport: fileName,
+    recordedAt: todayLabel(),
+    recordedBy: me().id,
+  };
+  p.lastUpdate = todayLabel();
+  document.querySelector('.modal-bg')?.remove();
+  alert('Meeting outcome recorded. The entry has been refreshed.');
+  paint();
+}
+
+/* HoP approval / rejection of late entries */
+function hopApproveLateEntry(id) {
+  const p = pipeline(id);
+  if (!p.lateEntry) return;
+  if (!confirm(`Approve this late entry for "${p.prospect}"?\n\nThe entry will become active in the pipeline as "First Meeting".`)) return;
+  p.status = 'First Meeting';
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(),
+    to: p.lateEntry.requestedBy,
+    subject: `[HoP Approved] Late entry: ${p.prospect}`,
+    body: `Head of Products has approved your late entry for ${p.prospect}.\n\nThe entry is now active in the pipeline.\n\nA reminder: future entries should be created BEFORE the visit, not after.`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  alert('Approved. Entrant notified. Entry is now active.');
+  paint();
+}
+
+function hopRejectLateEntry(id) {
+  const p = pipeline(id);
+  if (!p.lateEntry) return;
+  const reason = prompt('Reason for rejecting this late entry:');
+  if (!reason) return;
+  const requesterId = p.lateEntry.requestedBy;
+  const prospect = p.prospect;
+  PIPELINE = PIPELINE.filter(x => x.id !== id);
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(),
+    to: requesterId,
+    subject: `[HoP Rejected] Late entry discarded: ${prospect}`,
+    body: `Head of Products has rejected the late entry for ${prospect}.\n\nReason: "${reason}"\n\nThe entry has been discarded. Pipeline entries must be created before the visit.`,
+    time: 'just now', read: false, link: ''
+  });
+  alert('Rejected. Entry discarded. Entrant notified.');
+  go('pipeline');
+}
+
+
+function openEditModal(id) {
+  const p = pipeline(id);
+  const modal = document.createElement('div');
+  modal.className = 'modal-bg';
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-h">
+        <div class="modal-t">Edit pipeline entry</div>
+        <button class="modal-x" onclick="this.closest('.modal-bg').remove()">×</button>
+      </div>
+      <div class="modal-b">
+        <div class="banner banner-warn mb-2">
+          <div><b>Edits require Head of Products approval.</b> Submitted changes are not applied until HoP approves them. The entry will be locked while pending.</div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Prospect name</label><input id="edProspect" type="text" value="${escapeHtml(p.prospect)}"></div>
+          <div class="field"><label>Industry</label><input id="edIndustry" type="text" value="${escapeHtml(p.industry)}"></div>
+          <div class="field"><label>Expected deal value (EGP)</label><input id="edValue" type="number" value="${p.value}"></div>
+          <div class="field"><label>Expected close date</label><input id="edClose" type="date" value="${p.expectedClose}"></div>
+        </div>
+        <div class="field mt-2"><label>Negotiation summary</label><textarea id="edSummary">${escapeHtml(p.summary)}</textarea></div>
+        <div class="field mt-2"><label>Reason for edit (for HoP)</label><textarea id="edReason" placeholder="Why are these edits needed?"></textarea></div>
+      </div>
+      <div class="modal-f">
+        <button class="btn" onclick="this.closest('.modal-bg').remove()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitEdit('${id}')">Submit for HoP approval</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function submitEdit(id) {
+  const p = pipeline(id);
+  const newValues = {
+    prospect: $('#edProspect').value.trim(),
+    industry: $('#edIndustry').value.trim(),
+    value: parseFloat($('#edValue').value),
+    expectedClose: $('#edClose').value,
+    summary: $('#edSummary').value.trim(),
+  };
+  const reason = $('#edReason').value.trim();
+  if (!reason || reason.length < 10) { alert('Please provide a reason for the edit (at least 10 characters).'); return; }
+
+  // Build a diff (only changed fields)
+  const changes = {};
+  const previous = {};
+  Object.keys(newValues).forEach(k => {
+    if (String(p[k]) !== String(newValues[k])) {
+      changes[k] = newValues[k];
+      previous[k] = p[k];
+    }
+  });
+  if (Object.keys(changes).length === 0) {
+    alert('No changes detected.');
+    document.querySelector('.modal-bg')?.remove();
+    return;
+  }
+
+  p.priorStatus = p.status;  // remember status to restore after approval/rejection
+  p.pendingEdit = { changes, previous, reason, requestedAt: todayLabel(), requestedBy: me().id };
+  p.status = 'Pending HoP — Edit';
+  p.lastUpdate = todayLabel();
+
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: 'u_hop',
+    subject: `[Edit Approval Needed] ${p.prospect}`,
+    body: `${me().name} has requested edits to pipeline entry ${p.prospect}.\n\nReason:\n"${reason}"\n\nFields changed: ${Object.keys(changes).join(', ')}\n\nPlease review and approve or reject in the platform.`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  document.querySelector('.modal-bg')?.remove();
+  alert('Edit submitted for Head of Products approval. The entry is now locked.');
+  paint();
+}
+
+function hopApproveEdit(id) {
+  const p = pipeline(id);
+  if (!p.pendingEdit) return;
+  if (!confirm('Apply the proposed edits?')) return;
+  Object.entries(p.pendingEdit.changes).forEach(([k,v]) => { p[k] = v; });
+  const requesterId = p.pendingEdit.requestedBy;
+  p.status = p.priorStatus || 'Negotiation';
+  delete p.pendingEdit;
+  delete p.priorStatus;
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: requesterId,
+    subject: `[HoP Approved] Edits applied: ${p.prospect}`,
+    body: `Head of Products has approved your edits on ${p.prospect}. The changes are now live.`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  alert('Edits applied. Requester notified.');
+  paint();
+}
+
+function hopRejectEdit(id) {
+  const p = pipeline(id);
+  if (!p.pendingEdit) return;
+  const reason = prompt('Reason for rejecting these edits:');
+  if (!reason) return;
+  const requesterId = p.pendingEdit.requestedBy;
+  p.status = p.priorStatus || 'Negotiation';
+  delete p.pendingEdit;
+  delete p.priorStatus;
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: requesterId,
+    subject: `[HoP Rejected] Edits not applied: ${p.prospect}`,
+    body: `Head of Products has rejected your edit request on ${p.prospect}.\n\nReason:\n"${reason}"`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  alert('Edits rejected. Requester notified.');
+  paint();
+}
+
+/* DELETE WORKFLOW (HoP-validated) */
+function requestDelete(id) {
+  const p = pipeline(id);
+  const reason = prompt(`Request deletion of "${p.prospect}"?\n\nReason for deletion (will be sent to Head of Products):`);
+  if (!reason || reason.trim().length < 10) {
+    if (reason !== null) alert('A reason of at least 10 characters is required.');
+    return;
+  }
+  p.priorStatus = p.status;
+  p.pendingDelete = { reason: reason.trim(), requestedAt: todayLabel(), requestedBy: me().id };
+  p.status = 'Pending HoP — Delete';
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: 'u_hop',
+    subject: `[Delete Approval Needed] ${p.prospect}`,
+    body: `${me().name} has requested deletion of pipeline entry ${p.prospect}.\n\nReason:\n"${reason}"\n\nApprove or reject in the platform.`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  alert('Delete request submitted for Head of Products approval. The entry is locked until decision.');
+  paint();
+}
+
+function hopApproveDelete(id) {
+  const p = pipeline(id);
+  if (!p.pendingDelete) return;
+  if (!confirm(`Permanently delete "${p.prospect}"? This action cannot be undone.`)) return;
+  const requesterId = p.pendingDelete.requestedBy;
+  const prospectName = p.prospect;
+  PIPELINE = PIPELINE.filter(x => x.id !== id);
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: requesterId,
+    subject: `[HoP Approved] Pipeline entry deleted: ${prospectName}`,
+    body: `Head of Products has approved your deletion request. The entry for ${prospectName} has been permanently removed.`,
+    time: 'just now', read: false, link: ''
+  });
+  alert('Entry deleted. Requester notified.');
+  go('pipeline');
+}
+
+function hopRejectDelete(id) {
+  const p = pipeline(id);
+  if (!p.pendingDelete) return;
+  const reason = prompt('Reason for rejecting the deletion:');
+  if (!reason) return;
+  const requesterId = p.pendingDelete.requestedBy;
+  p.status = p.priorStatus || 'Negotiation';
+  delete p.pendingDelete;
+  delete p.priorStatus;
+  p.lastUpdate = todayLabel();
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: requesterId,
+    subject: `[HoP Rejected] Deletion not approved: ${p.prospect}`,
+    body: `Head of Products has rejected your deletion request on ${p.prospect}.\n\nReason:\n"${reason}"\n\nThe entry is still active.`,
+    time: 'just now', read: false, link: `pipeline-detail/${id}`
+  });
+  alert('Deletion rejected. Requester notified.');
+  paint();
+}
+
+/* Move a pipeline entry to Good to Go (manually) — also notifies MD and CEO */
+function moveToGoodToGo(id) {
+  const p = pipeline(id);
+  if (!p) return;
+  if (!confirm(`Move "${p.prospect}" to the Good to Go list?\n\n• It will be visible to all RMs group-wide for re-engagement\n• MD and CEO will be notified by email`)) return;
+  p.status = 'Good to Go';
+  p.lastUpdate = todayLabel();
+  ['u_md','u_ceo','u_hop'].forEach(rid => {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_' + rid,
+      to: rid,
+      subject: `[Good to Go] Pipeline entry moved: ${p.prospect}`,
+      body: `A pipeline entry has been moved to the Good to Go list and is now available group-wide for re-engagement.\n\nProspect: ${p.prospect}\nIndustry: ${p.industry}\nResponsible RM: ${user(p.rmId).name} (${user(p.rmId).email})\nCompany: ${company(p.companyId).name}\nPipeline value: ${fmtMoneyFull(p.value)}`,
+      time: 'just now', read: false, link: `pipeline-detail/${id}`
+    });
+  });
+  if (me().id !== p.rmId) {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_rm', to: p.rmId,
+      subject: `[Good to Go] Your pipeline entry was moved: ${p.prospect}`,
+      body: `Your pipeline entry for ${p.prospect} has been moved to the Good to Go list by ${me().name} (${me().role}).`,
+      time: 'just now', read: false, link: `pipeline-detail/${id}`
+    });
+  }
+  alert('Moved to Good to Go. MD, CEO, and HoP have been notified.');
+  paint();
+}
+
+/* Move a client to Good to Go (manually) */
+function moveClientToGoodToGo(id) {
+  const c = client(id);
+  if (!c) return;
+  if (!confirm(`Move "${c.name}" to the Good to Go list?`)) return;
+  c.status = 'Good to Go';
+  ['u_md','u_ceo','u_hop'].forEach(rid => {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_' + rid, to: rid,
+      subject: `[Good to Go] Merchant moved: ${c.name}`,
+      body: `A merchant has been moved to the Good to Go list and is now available group-wide for re-engagement.\n\nMerchant: ${c.name}\nCode: ${c.code}\nIndustry: ${c.industry}\nOriginating RM: ${user(c.rmId).name}\nCompany: ${company(c.companyId).name}`,
+      time: 'just now', read: false, link: `client-detail/${id}`
+    });
+  });
+  // Also notify the originating RM if not the one doing the move
+  if (me().id !== c.rmId) {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_rm', to: c.rmId,
+      subject: `[Good to Go] Your merchant was moved: ${c.name}`,
+      body: `Your merchant ${c.name} (${c.code}) has been moved to the Good to Go list by ${me().name} (${me().role}).\n\nIt is now visible to all RMs group-wide for re-engagement.`,
+      time: 'just now', read: false, link: `client-detail/${id}`
+    });
+  }
+  alert('Moved to Good to Go. MD, CEO, HoP, and the originating RM have been notified.');
+  paint();
+}
+
+/* Bring a Good-to-Go pipeline entry back into the Pipeline as a NEW row (history preserved) */
+function reactivatePipeline(id) {
+  const original = pipeline(id);
+  if (!original) return;
+  if (!confirm(`Re-engage "${original.prospect}"?\n\nA new pipeline row will be created. The original Good to Go record is kept for history.`)) return;
+  const u = me();
+  const fresh = {
+    id: 'pl_' + Date.now(),
+    prospect: original.prospect,
+    industry: original.industry,
+    productsOfInterest: original.productsOfInterest.slice(),
+    value: original.value,
+    summary: `Re-engagement of pipeline ${original.id}. Previous summary: ${original.summary}`,
+    expectedClose: '',
+    rmId: u.role === 'RM' ? u.id : original.rmId,
+    enteredBy: u.id,
+    companyId: u.role === 'RM' ? u.companyId : original.companyId,
+    status: 'First Meeting',
+    lastUpdate: todayLabel(),
+    createdAt: todayLabel(),
+    reactivatedFrom: original.id,
+  };
+  PIPELINE.unshift(fresh);
+  // Notify HoP
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now(), to: 'u_hop',
+    subject: `[Re-engagement] ${fresh.prospect} brought back to pipeline`,
+    body: `${u.name} has re-engaged a Good-to-Go entry as a new pipeline row.\n\nProspect: ${fresh.prospect}\nResponsible RM: ${user(fresh.rmId).name}\nCompany: ${company(fresh.companyId).name}\n\nThe original Good-to-Go record (${original.id}) is preserved for history.`,
+    time: 'just now', read: false, link: `pipeline-detail/${fresh.id}`
+  });
+  alert('New pipeline row created. The original Good to Go entry is preserved for audit trail.');
+  go('pipeline-detail', { id: fresh.id });
+}
+
+/* Express Interest — MD/CEO flag a pipeline entry as a potential client */
+function flagInterest(pipelineId) {
+  const p = pipeline(pipelineId);
+  if (!p) return;
+  const u = me();
+  if (!p.interestedFlags) p.interestedFlags = [];
+  if (p.interestedFlags.some(f => f.userId === u.id)) {
+    alert('You have already flagged this entry.');
+    return;
+  }
+  p.interestedFlags.push({
+    userId: u.id,
+    flaggedAt: todayLabel(),
+  });
+  p.lastUpdate = todayLabel();
+
+  const rm = user(p.rmId);
+  const entrantId = p.enteredBy || p.rmId;
+  const entrant = user(entrantId);
+
+  // 1. Notify the responsible RM
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now() + '_rm',
+    to: p.rmId,
+    subject: `[Joint Visit Interest] ${u.name} interested in ${p.prospect}`,
+    body: `${u.name} (${u.role}) has flagged ${p.prospect} as a potential client and would like to join the visit on ${p.visitDate || 'TBD'}.\n\nPlease coordinate with ${u.name} (${u.email}) before the visit to align on talking points, materials, and timing.`,
+    time: 'just now', read: false, link: `pipeline-detail/${pipelineId}`
+  });
+
+  // 2. Notify the entrant if different from the RM
+  if (entrantId !== p.rmId) {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_ent',
+      to: entrantId,
+      subject: `[Joint Visit Interest] ${u.name} flagged your entry: ${p.prospect}`,
+      body: `${u.name} (${u.role}) has expressed interest in joining the visit to ${p.prospect}.\n\nThe responsible RM (${rm.name}) has been notified to coordinate.`,
+      time: 'just now', read: false, link: `pipeline-detail/${pipelineId}`
+    });
+  }
+
+  // 3. Notify Head of Products
+  NOTIFICATIONS.unshift({
+    id: 'n_' + Date.now() + '_hop',
+    to: 'u_hop',
+    subject: `[Potential Client] ${p.prospect} flagged by ${u.name}`,
+    body: `${u.name} (${u.role}) has flagged ${p.prospect} as a potential client.\n\nResponsible RM: ${rm.name}\nCompany: ${company(p.companyId).name}\nVisit date: ${p.visitDate || 'TBD'}\n\nThis is for your visibility.`,
+    time: 'just now', read: false, link: `pipeline-detail/${pipelineId}`
+  });
+
+  // 4. Notify all OTHER MDs and CEOs (group-wide leaders)
+  USERS.filter(usr => (usr.role === 'MD' || usr.role === 'CEO') && usr.id !== u.id).forEach(leader => {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_' + leader.id,
+      to: leader.id,
+      subject: `[Potential Client] ${u.name} flagged ${p.prospect}`,
+      body: `${u.name} (${u.role}) has flagged ${p.prospect} as a potential client and will join the visit.\n\nResponsible RM: ${rm.name}\nCompany: ${company(p.companyId).name}\nVisit date: ${p.visitDate || 'TBD'}\n\nFor your awareness.`,
+      time: 'just now', read: false, link: `pipeline-detail/${pipelineId}`
+    });
+  });
+
+  alert('Flagged as potential client. The RM, the entrant, the Head of Products, and other group leaders have been notified.');
+  paint();
+}
+
+function unflagInterest(pipelineId) {
+  const p = pipeline(pipelineId);
+  if (!p || !p.interestedFlags) return;
+  const u = me();
+  if (!confirm('Remove your interest flag from this entry?')) return;
+  p.interestedFlags = p.interestedFlags.filter(f => f.userId !== u.id);
+  if (p.interestedFlags.length === 0) delete p.interestedFlags;
+  p.lastUpdate = todayLabel();
+  alert('Flag removed.');
+  paint();
+}
+
+/* Simulated email reply — fires the same workflow as the in-platform Express Interest button */
+function replyInterested(pipelineId, notifId) {
+  if (!confirm('Reply with "I\'m interested" to this email?\n\nThis will flag the entry as a potential client and notify the RM, the entrant, the Head of Products, and other group leaders.')) return;
+  flagInterest(pipelineId);
+}
+
+/* Stale entry detection — used by the weekly reminder feature */
+function daysSinceUpdate(p) {
+  if (!p.lastUpdate) return 999;
+  const last = new Date(p.lastUpdate);
+  if (isNaN(last)) return 999;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  return Math.floor((today - last) / (1000 * 60 * 60 * 24));
+}
+
+function staleEntries(thresholdDays) {
+  const limit = thresholdDays || 7;
+  return PIPELINE.filter(p => {
+    if (['Converted - Active Client','Closed - Lost','Done Deal','Good to Go'].includes(p.status)) return false;
+    if (p.status && p.status.startsWith('Pending HoP')) return false;
+    return daysSinceUpdate(p) >= limit;
+  });
+}
+
+/* Manual trigger for the weekly reminder run.
+   In production this would be a scheduled job. Here it's a button on the
+   dashboards of CEO / MD / HoP so the feature can be demonstrated. */
+function runWeeklyReminders() {
+  const stale = staleEntries(7);
+  if (stale.length === 0) {
+    alert('No stale pipeline entries found.\n\nAll entries have been updated within the last 7 days.');
+    return;
+  }
+  if (!confirm(`Send weekly reminder emails to entrants of ${stale.length} stale pipeline entries?\n\n(In production this runs automatically every Monday morning.)`)) return;
+  let sent = 0;
+  stale.forEach(p => {
+    const entrantId = p.enteredBy || p.rmId;
+    const days = daysSinceUpdate(p);
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_' + p.id,
+      to: entrantId,
+      subject: `[Reminder] Update needed — ${p.prospect}`,
+      body: `Weekly reminder: your pipeline entry for ${p.prospect} has not been updated in ${days} days.\n\nPlease open the entry and update its status — set the next stage, record meeting outcomes, or move it to Good to Go if no longer active.\n\nRegular updates keep MD, CEO, and the Head of Products informed and prevent entries from being auto-archived.`,
+      time: 'just now', read: false, link: `pipeline-detail/${p.id}`
+    });
+    sent++;
+  });
+  alert(`Sent ${sent} reminder ${sent === 1 ? 'email' : 'emails'}.\n\nSwitch to the relevant RMs to see the reminders in their inbox.`);
+  paint();
+}
+
+
+function renderPipelineNew() {
+  const u = me();
+  const isRm = u.role === 'RM';
+  const allRms = USERS.filter(x => x.role === 'RM');
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">New Pipeline Entry</div>
+        <div class="page-sub">An automated email will be sent to MD and CEO upon save.</div>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:780px">
+      <div class="form-grid">
+        <div class="field">
+          <label>Prospect name <span class="req">*</span></label>
+          <input id="pn-name" type="text" placeholder="Legal name of the prospect">
+        </div>
+        <div class="field">
+          <label>Industry / Sector <span class="req">*</span></label>
+          <input id="pn-ind" type="text" placeholder="e.g., Logistics, Manufacturing">
+        </div>
+        <div class="field">
+          <label>Group company <span class="req">*</span></label>
+          <select id="pn-co">
+            ${COMPANIES.map(co => `<option value="${co.id}" ${co.id === u.companyId ? 'selected' : ''}>${co.name} (${co.code})</option>`).join('')}
+          </select>
+          <div class="hint">Which company in the group should own this negotiation</div>
+        </div>
+        <div class="field">
+          <label>Responsible RM <span class="req">*</span></label>
+          ${isRm ? `
+            <input type="text" value="${u.name}" disabled>
+            <input id="pn-rm" type="hidden" value="${u.id}">
+          ` : `
+            <select id="pn-rm">
+              <option value="">Select an RM…</option>
+              ${allRms.map(r => `<option value="${r.id}">${r.name} · ${company(r.companyId).code}</option>`).join('')}
+            </select>
+            <div class="hint">As ${u.role}, you can assign this entry to any RM in the group.</div>
+          `}
+        </div>
+        <div class="field">
+          <label>Products of interest <span class="req">*</span></label>
+          <input id="pn-prods" type="text" placeholder="e.g., Working Capital Loan, Cash Management">
+        </div>
+        <div class="field">
+          <label>Expected deal value (EGP) <span class="req">*</span></label>
+          <input id="pn-val" type="number" placeholder="0">
+        </div>
+        <div class="field">
+          <label>Visit date <span class="req">*</span></label>
+          <input id="pn-visit" type="date">
+          <div class="hint">Future date = entry saves normally. Past date = locked for HoP review (entries should be created before the visit).</div>
+        </div>
+        <div class="field">
+          <label>Expected close date <span class="req">*</span></label>
+          <input id="pn-date" type="date">
+        </div>
+      </div>
+
+      <div class="field mt-2">
+        <label>Attendees <span class="req">*</span></label>
+        <div id="pn-attend-pills" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line-strong);border-radius:5px;min-height:42px;background:var(--surface)"></div>
+        <div style="position:relative">
+          <input id="pn-attend-search" type="text" placeholder="Type to search by name (alphabet filter)…" autocomplete="off" style="margin-top:6px">
+          <div id="pn-attend-dropdown" style="position:absolute;top:100%;left:0;right:0;max-height:240px;overflow-y:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:5px;display:none;z-index:50;margin-top:2px;box-shadow:var(--shadow-md)"></div>
+        </div>
+        <div class="hint">${u.name} is included automatically. Click to add other attendees from the holding.</div>
+      </div>
+
+      <div class="field mt-2">
+        <label>Negotiation summary <span class="req">*</span></label>
+        <textarea id="pn-sum" placeholder="Current status, key discussion points, next steps"></textarea>
+      </div>
+
+      <!-- Late-entry section, only shown when visit date is in the past -->
+      <div id="pn-late-block" style="display:none">
+        <div class="banner banner-warn mt-2">
+          <div><b>Visit date is in the past.</b> Entries should be created before the visit, not after. This entry will be locked as <b>Pending HoP — Late Entry</b> until the Head of Products approves it. You must record what happened at the meeting now.</div>
+        </div>
+        <div class="form-grid mt-2">
+          <div class="field">
+            <label>Closure date achieved <span class="req">*</span></label>
+            <input id="pn-late-closure" type="date">
+            <div class="hint">When was the deal/conclusion reached?</div>
+          </div>
+          <div class="field">
+            <label>Reason for late entry <span class="req">*</span></label>
+            <input id="pn-late-reason" type="text" placeholder="Why is this being entered after the visit?">
+          </div>
+        </div>
+        <div class="field mt-2">
+          <label>Minutes of meeting <span class="req">(or upload call report below)</span></label>
+          <textarea id="pn-late-minutes" placeholder="Summary of what was discussed, decisions taken, follow-up actions"></textarea>
+        </div>
+        <div class="field mt-2">
+          <label>Call report (optional if minutes provided)</label>
+          <input id="pn-late-doc" type="file" accept=".pdf,.docx,.jpg,.png">
+          <div class="hint">PDF / Word / image. Required if minutes are not provided.</div>
+        </div>
+      </div>
+
+      <div class="banner banner-info mt-2">
+        <div>📧 <b>Note:</b> Saving this entry will automatically email <b>${user('u_md').name} (MD)</b> and <b>${user('u_ceo').name} (CEO)</b> with the negotiation details and an invitation to coordinate a joint client visit.</div>
+      </div>
+
+      <div class="flex mt-2" style="justify-content:flex-end">
+        <button class="btn" onclick="go('pipeline')">Cancel</button>
+        <button class="btn btn-primary" onclick="savePipeline()">Save & alert leadership</button>
+      </div>
+    </div>
+  `;
+}
+
+/* Attendees multi-select state for the New Pipeline form */
+let PN_ATTENDEES = [];
+
+function pnInitAttendees() {
+  // Auto-include the current user
+  const u = me();
+  PN_ATTENDEES = [u.id];
+  pnRenderAttendeePills();
+}
+
+function pnRenderAttendeePills() {
+  const container = document.getElementById('pn-attend-pills');
+  if (!container) return;
+  const u = me();
+  if (PN_ATTENDEES.length === 0) {
+    container.innerHTML = '<div class="small muted" style="padding:6px">No attendees yet — type a name below to add</div>';
+    return;
+  }
+  container.innerHTML = PN_ATTENDEES.map(uid => {
+    const usr = user(uid);
+    const isMe = uid === u.id;
+    return `
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--primary-soft);color:var(--primary);border-radius:999px;font-size:12px;font-weight:500">
+        <span>${usr.name}</span>
+        <span class="small muted" style="opacity:0.8">${usr.role}${usr.companyId ? ' · ' + company(usr.companyId).code : ''}</span>
+        ${isMe ? '<span class="small" style="opacity:0.7;font-style:italic">(you)</span>' : `<span style="cursor:pointer;font-weight:700;padding:0 4px;color:var(--primary)" onclick="pnRemoveAttendee('${uid}')" title="Remove">×</span>`}
+      </div>
+    `;
+  }).join('');
+}
+
+function pnAddAttendee(uid) {
+  if (!PN_ATTENDEES.includes(uid)) PN_ATTENDEES.push(uid);
+  pnRenderAttendeePills();
+  document.getElementById('pn-attend-search').value = '';
+  document.getElementById('pn-attend-dropdown').style.display = 'none';
+}
+
+function pnRemoveAttendee(uid) {
+  PN_ATTENDEES = PN_ATTENDEES.filter(x => x !== uid);
+  pnRenderAttendeePills();
+}
+
+function pnSearchAttendees() {
+  const q = document.getElementById('pn-attend-search').value.toLowerCase().trim();
+  const dropdown = document.getElementById('pn-attend-dropdown');
+  if (q.length === 0) {
+    dropdown.style.display = 'none';
+    return;
+  }
+  // Filter all USERS by name starting with or containing the query, excluding already-selected
+  const matches = USERS
+    .filter(usr => !PN_ATTENDEES.includes(usr.id))
+    .filter(usr => usr.name.toLowerCase().includes(q));
+  if (matches.length === 0) {
+    dropdown.innerHTML = '<div class="small muted" style="padding:10px">No matches</div>';
+    dropdown.style.display = 'block';
+    return;
+  }
+  dropdown.innerHTML = matches.map(usr => `
+    <div onclick="pnAddAttendee('${usr.id}')" style="padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:500;font-size:13px">${usr.name}</div>
+        <div class="small muted">${usr.role}${usr.companyId ? ' · ' + company(usr.companyId).code : ' · Group'} · ${usr.email}</div>
+      </div>
+      <div class="small" style="color:var(--primary);font-weight:500">+ Add</div>
+    </div>
+  `).join('');
+  dropdown.style.display = 'block';
+}
+
+/* Visit-date change handler — show/hide late-entry block */
+function pnVisitChanged() {
+  const v = document.getElementById('pn-visit').value;
+  const block = document.getElementById('pn-late-block');
+  if (!v || !block) { block.style.display = 'none'; return; }
+  const visit = new Date(v);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  block.style.display = visit < today ? 'block' : 'none';
+}
+
+function savePipeline() {
+  const name = $('#pn-name').value.trim();
+  const ind = $('#pn-ind').value.trim();
+  const coId = $('#pn-co').value;
+  const rmId = $('#pn-rm').value;
+  const prods = $('#pn-prods').value.trim();
+  const val = parseFloat($('#pn-val').value);
+  const visitDate = $('#pn-visit').value;
+  const date = $('#pn-date').value;
+  const sum = $('#pn-sum').value.trim();
+
+  if (!name || !ind || !coId || !rmId || !prods || !val || !visitDate || !date || !sum) {
+    alert('Please complete all required fields, including the visit date.');
+    return;
+  }
+  if (PN_ATTENDEES.length === 0) {
+    alert('Please add at least one attendee.');
+    return;
+  }
+
+  // Determine if this is a late entry
+  const visit = new Date(visitDate);
+  const todayDt = new Date();
+  todayDt.setHours(0,0,0,0);
+  const isLate = visit < todayDt;
+
+  let lateData = null;
+  if (isLate) {
+    const closure = $('#pn-late-closure').value;
+    const reason = $('#pn-late-reason').value.trim();
+    const minutes = $('#pn-late-minutes').value.trim();
+    const fileEl = $('#pn-late-doc');
+    const fileName = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0].name : null;
+    if (!closure || !reason) {
+      alert('Late entry requires a closure date and a reason.');
+      return;
+    }
+    if (!minutes && !fileName) {
+      alert('Late entry requires either minutes of meeting or an uploaded call report.');
+      return;
+    }
+    lateData = { closure, reason, minutes, fileName };
+  }
+
+  const u = me();
+  const today = new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+  const newP = {
+    id: 'pl_' + Date.now(),
+    prospect: name, industry: ind, productsOfInterest: [],
+    value: val, summary: sum, expectedClose: date, visitDate: visitDate,
+    attendees: PN_ATTENDEES.slice(),
+    rmId: rmId, enteredBy: u.id, companyId: coId,
+    status: isLate ? 'Pending HoP — Late Entry' : 'First Meeting',
+    lastUpdate: today, createdAt: today,
+  };
+  if (isLate) {
+    newP.lateEntry = {
+      closureDate: lateData.closure,
+      reason: lateData.reason,
+      minutes: lateData.minutes,
+      callReport: lateData.fileName,
+      requestedAt: today,
+      requestedBy: u.id,
+    };
+    // Pre-populate the meeting outcome since the meeting already happened
+    newP.meetingOutcome = {
+      closureDate: lateData.closure,
+      minutes: lateData.minutes,
+      callReport: lateData.fileName,
+      recordedAt: today,
+    };
+  }
+  PIPELINE.unshift(newP);
+
+  const responsibleRm = user(rmId);
+  const createdByLine = u.id === rmId ? '' : `\nEntered by: ${u.name} (${u.role})`;
+  const attendeesLine = `\nAttendees: ${PN_ATTENDEES.map(id => user(id).name).join(', ')}`;
+  const visitLine = `\nVisit date: ${visitDate}${isLate ? ' (in the past — Pending HoP — Late Entry)' : ''}`;
+
+  // Notify MD and CEO
+  ['u_md','u_ceo'].forEach(rid => {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_' + rid,
+      to: rid,
+      subject: `[Pipeline Alert] New Client Negotiation – ${name} – ${company(coId).code}`,
+      body: `A new pipeline entry has been created.\n\nProspect: ${name}\nIndustry: ${ind}\nProducts: ${prods}\nEstimated Value: ${fmtMoneyFull(val)}\nResponsible RM: ${responsibleRm.name}\nCompany: ${company(coId).name}${visitLine}${attendeesLine}${createdByLine}\n\nThe RM invites you to consider a joint client visit.`,
+      time: 'just now', read: false, link: `pipeline-detail/${newP.id}`
+    });
+  });
+
+  // If late entry, notify HoP
+  if (isLate) {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_hop',
+      to: 'u_hop',
+      subject: `[Action Required] Late pipeline entry — ${name}`,
+      body: `${u.name} has submitted a pipeline entry AFTER the visit date — this requires your validation.\n\nProspect: ${name}\nVisit date: ${visitDate} (already passed)\nClosure date claimed: ${lateData.closure}\nReason for late entry: "${lateData.reason}"\n\nMinutes provided: ${lateData.minutes ? 'Yes' : 'No'}\nCall report uploaded: ${lateData.fileName || 'No'}\n\nPlease review the entry and approve or reject. Entries should be created before the visit, not after.`,
+      time: 'just now', read: false, link: `pipeline-detail/${newP.id}`
+    });
+  }
+
+  // If created on behalf, notify the assigned RM
+  if (u.id !== rmId) {
+    NOTIFICATIONS.unshift({
+      id: 'n_' + Date.now() + '_rm',
+      to: rmId,
+      subject: `[New Pipeline Assigned] ${name} assigned to you`,
+      body: `${u.name} (${u.role}) has created a new pipeline entry and assigned it to you.\n\nProspect: ${name}\nIndustry: ${ind}\nValue: ${fmtMoneyFull(val)}\nVisit date: ${visitDate}\n\nPlease review the entry and continue the negotiation.\n\nNote: Edit and delete permissions are held by ${u.name} (the original entrant).`,
+      time: 'just now', read: false, link: `pipeline-detail/${newP.id}`
+    });
+  }
+
+  if (isLate) {
+    alert(`Pipeline entry saved as "Pending HoP — Late Entry".\n\nThe Head of Products has been notified to review and approve. The entry is locked until decision.`);
+    go('pipeline-detail', { id: newP.id });
+  } else {
+    alert('Pipeline entry saved with status "First Meeting". Email notifications sent to MD and CEO.' + (u.id !== rmId ? ` ${responsibleRm.name} has also been notified.` : '') + '\n\nReminder: as a Contact Group RM you can introduce all corporate products across the group. The next page shows the bundles you can pitch to this prospect.');
+    STATE.justCreatedPipeline = newP.id;
+    go('bundles');
+  }
+}
+
+/* ============================================================
+   COMPANIES (each with potential products)
+   ============================================================ */
+function renderCompanies() {
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Group Companies</div>
+        <div class="page-sub">Each company with the products it can offer and its RM team</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      ${COMPANIES.map(co => {
+        const prods = PRODUCTS.filter(p => p.offeredBy.includes(co.id));
+        const rms = USERS.filter(u => u.companyId === co.id && u.role === 'RM');
+        const cls = CLIENTS.filter(c => c.companyId === co.id);
+        return `
+          <div class="card" onclick="go('company-detail',{id:'${co.id}'})" style="cursor:pointer">
+            <div style="font-size:11px;font-weight:600;color:var(--ink-muted);letter-spacing:0.06em">${co.code}</div>
+            <div style="font-size:18px;font-weight:700;margin:6px 0">${co.name}</div>
+            <div class="small muted mb-2">${co.focus}</div>
+            <div class="flex" style="gap:18px;margin-top:14px">
+              <div><div style="font-size:22px;font-weight:700">${prods.length}</div><div class="small muted">Products</div></div>
+              <div><div style="font-size:22px;font-weight:700">${rms.length}</div><div class="small muted">RMs</div></div>
+              <div><div style="font-size:22px;font-weight:700">${cls.length}</div><div class="small muted">Clients</div></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderCompanyDetail(id) {
+  const co = company(id);
+  if (!co) return '<div class="card">Company not found.</div>';
+  const prods = PRODUCTS.filter(p => p.offeredBy.includes(id));
+  const rms = USERS.filter(u => u.companyId === id && u.role === 'RM');
+  const cls = CLIENTS.filter(c => c.companyId === id);
+
+  return `
+    <div class="page-head">
+      <div>
+        <div style="font-size:11px;font-weight:600;color:var(--ink-muted);letter-spacing:0.06em">${co.code}</div>
+        <div class="page-title">${co.name}</div>
+        <div class="page-sub">${co.focus}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Products this company can offer</div>
+        <div class="small muted mb-2">All RMs at ${co.name} are authorized to offer the following products:</div>
+        ${prods.map(p => `
+          <div onclick="go('product-detail',{id:'${p.id}'})" style="padding:10px 12px;border:1px solid var(--line);border-radius:5px;margin-bottom:6px;cursor:pointer">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight:500">${p.name}</div>
+                <div class="small muted">${p.category}</div>
+              </div>
+              <div class="small muted">Refer to <b>${p.contact}</b></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-title">RM team</div>
+        ${rms.map(r => `
+          <div class="flex" style="padding:10px 0;border-bottom:1px solid var(--line)">
+            <div class="avatar">${initials(r.name)}</div>
+            <div style="flex:1">
+              <div style="font-weight:500">${r.name}</div>
+              <div class="small muted">${r.email}</div>
+            </div>
+          </div>
+        `).join('')}
+
+        <hr class="hr">
+
+        <div class="card-title" style="font-size:13px">Active client portfolio</div>
+        <div class="kpis" style="margin:0">
+          <div><div style="font-size:22px;font-weight:700">${cls.length}</div><div class="small muted">Clients</div></div>
+          <div><div style="font-size:22px;font-weight:700">${fmtMoney(cls.reduce((s,c)=>s+c.exposure,0))}</div><div class="small muted">Exposure</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   PRODUCT CATALOGUE
+   ============================================================ */
+function renderCatalogue() {
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Product Catalogue</div>
+        <div class="page-sub">All products offered across the group, with referral contacts</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      ${PRODUCTS.map(p => `
+        <div class="card" onclick="go('product-detail',{id:'${p.id}'})" style="cursor:pointer">
+          <div style="font-size:11px;font-weight:600;color:var(--primary);letter-spacing:0.06em">${p.category.toUpperCase()}</div>
+          <div style="font-size:16px;font-weight:600;margin:6px 0">${p.name}</div>
+          <div class="small muted mb-2">${p.desc}</div>
+          <hr class="hr">
+          <div class="small">
+            <div style="margin-bottom:4px"><b>Available from:</b> ${p.offeredBy.map(id => company(id).code).join(', ')}</div>
+            <div><b>Contact:</b> ${p.contact}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderProductDetail(id) {
+  const p = product(id);
+  if (!p) return '<div class="card">Product not found.</div>';
+  return `
+    <div class="page-head">
+      <div>
+        <div style="font-size:11px;font-weight:600;color:var(--primary);letter-spacing:0.06em">${p.category.toUpperCase()}</div>
+        <div class="page-title">${p.name}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Product information</div>
+        <dl class="dl">
+          <dt>Category</dt><dd>${p.category}</dd>
+          <dt>Description</dt><dd style="font-weight:400">${p.desc}</dd>
+          <dt>Offered by</dt><dd>${p.offeredBy.map(id => company(id).name).join(', ')}</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Who to contact for more information</div>
+        <div class="flex" style="margin-top:10px">
+          <div class="avatar" style="width:50px;height:50px;font-size:18px">${initials(p.contact)}</div>
+          <div>
+            <div style="font-weight:600;font-size:15px">${p.contact}</div>
+            <div class="small muted">${p.email}</div>
+          </div>
+        </div>
+        <div class="banner banner-info mt-2">
+          <div>For referrals or detailed product information, reach out to ${p.contact} directly.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <div class="card-title">Bundles that include this product</div>
+      ${(() => {
+        const inBundles = BUNDLES.filter(b => b.products.includes(p.id));
+        if (inBundles.length === 0) return '<div class="muted small">This product is not currently part of any bundle.</div>';
+        return inBundles.map(b => `
+          <div onclick="go('bundle-detail',{id:'${b.id}'})" style="padding:10px 12px;border:1px solid var(--line);border-radius:5px;margin-bottom:6px;cursor:pointer">
+            <div style="font-weight:500">${b.name}</div>
+            <div class="small muted">${b.desc}</div>
+          </div>
+        `).join('');
+      })()}
+    </div>
+  `;
+}
+
+/* BUNDLES */
+function renderBundles() {
+  const justCreated = STATE.justCreatedPipeline ? pipeline(STATE.justCreatedPipeline) : null;
+  // Clear the flag after reading once — fresh visits won't show the banner
+  STATE.justCreatedPipeline = null;
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Bundles</div>
+        <div class="page-sub">Pre-packaged combinations of products available across the group</div>
+      </div>
+      ${justCreated ? `<div class="page-actions"><button class="btn" onclick="go('pipeline-detail',{id:'${justCreated.id}'})">View pipeline entry →</button></div>` : ''}
+    </div>
+
+    ${justCreated ? `
+      <div class="banner banner-success">
+        <div><b>Pipeline entry "${justCreated.prospect}" saved.</b> As a Contact Group RM you can introduce all corporate products across the group — these bundles are designed to make that easy. Pick the one that best fits ${justCreated.prospect}'s profile and pitch it on your next call.</div>
+      </div>
+    ` : ''}
+
+    <div class="banner banner-info mb-2">
+      <div><b>How to use bundles.</b> Each bundle combines complementary products from across the group companies. The contact listed on each bundle is your single point of contact for pricing, configuration, and joint pitching support.</div>
+    </div>
+
+    <div class="grid-2">
+      ${BUNDLES.map(b => `
+        <div class="card" onclick="go('bundle-detail',{id:'${b.id}'})" style="cursor:pointer">
+          <div style="font-size:18px;font-weight:700">${b.name}</div>
+          <div class="small muted mb-2">${b.desc}</div>
+          <div style="font-size:12px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 8px">Includes</div>
+          ${b.products.map(pid => `<div class="pill" style="margin:2px 4px 2px 0">${product(pid).name}</div>`).join('')}
+          <div style="font-size:12px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 8px">Contact</div>
+          <div class="small">${b.contact} · <span class="muted">${b.email}</span></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderBundleDetail(id) {
+  const b = bundle(id);
+  if (!b) return '<div class="card">Bundle not found.</div>';
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">${b.name}</div>
+        <div class="page-sub">${b.desc}</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Component products</div>
+        ${b.products.map(pid => {
+          const p = product(pid);
+          return `
+            <div onclick="go('product-detail',{id:'${pid}'})" style="padding:12px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;cursor:pointer">
+              <div class="flex-between">
+                <div>
+                  <div style="font-weight:500">${p.name}</div>
+                  <div class="small muted">${p.category} · ${p.desc}</div>
+                </div>
+                <div class="small muted">${p.offeredBy.map(id => company(id).code).join(', ')}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-title">Bundle contact</div>
+        <div class="flex" style="margin-top:10px">
+          <div class="avatar" style="width:50px;height:50px;font-size:18px">${initials(b.contact)}</div>
+          <div>
+            <div style="font-weight:600;font-size:15px">${b.contact}</div>
+            <div class="small muted">${b.email}</div>
+          </div>
+        </div>
+        <div class="banner banner-info mt-2">
+          <div>For bundle pricing, configuration questions, or referrals, contact ${b.contact} directly.</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* CODE CATALOGUE — explains what each code prefix means */
+function renderCodes() {
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Code Catalogue</div>
+        <div class="page-sub">Reference for merchant code prefixes — what each code tells you about the originating company</div>
+      </div>
+    </div>
+
+    <div class="banner banner-info mb-2">
+      <div><b>How merchant codes work.</b> Every merchant in the Master Ledger has a unique code. The prefix identifies which group company originally onboarded that merchant. The number after the prefix is a sequential ID within that company.<br><br>Example: <b>FACT-003</b> = the 3rd merchant onboarded by Contact Factoring.</div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Code Prefix</th>
+            <th>Company</th>
+            <th>Business focus</th>
+            <th class="num">Active merchants</th>
+            <th>Example codes</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${COMPANIES.map(co => {
+            const merchants = CLIENTS.filter(c => c.companyId === co.id);
+            const examples = merchants.slice(0, 3).map(m => m.code).join(', ') || '—';
+            return `
+              <tr onclick="go('company-detail',{id:'${co.id}'})">
+                <td><span style="display:inline-block;background:var(--primary-soft);color:var(--primary);padding:5px 12px;border-radius:5px;font-weight:700;font-size:14px">${co.code}-</span></td>
+                <td class="name">${co.name}</td>
+                <td class="muted small">${co.focus}</td>
+                <td class="num">${merchants.length}</td>
+                <td class="small muted">${examples}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2 mt-3">
+      <div class="card">
+        <div class="card-title">How a new code is generated</div>
+        <div class="small" style="line-height:1.7">
+          When a pipeline prospect is converted to an active merchant, the system:
+          <ol style="margin:10px 0 0 20px;line-height:1.8">
+            <li>Looks up which group company is responsible for the negotiation</li>
+            <li>Finds the highest existing sequential number for that company</li>
+            <li>Assigns the next number, padded to 3 digits (e.g. <b>FACT-005</b>)</li>
+            <li>Saves the new merchant in the Master Ledger with that code</li>
+          </ol>
+          <div class="mt-2">A merchant code is <b>permanent</b> — even if the merchant is later moved to the Good to Go list and re-engaged by a different company, the original code is preserved as the historic identifier.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Quick lookup by prefix</div>
+        <div class="small muted mb-2">Click any prefix to jump to that company's profile:</div>
+        ${COMPANIES.map(co => `
+          <div onclick="go('company-detail',{id:'${co.id}'})" style="display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;cursor:pointer">
+            <span style="background:var(--primary-soft);color:var(--primary);padding:6px 14px;border-radius:5px;font-weight:700;min-width:80px;text-align:center">${co.code}-</span>
+            <div>
+              <div style="font-weight:500">${co.name}</div>
+              <div class="small muted">${CLIENTS.filter(c => c.companyId === co.id).length} active merchant${CLIENTS.filter(c => c.companyId === co.id).length === 1 ? '' : 's'}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* INBOX */
+let SELECTED_NOTIF = null;
+function renderInbox() {
+  const u = me();
+  const mine = NOTIFICATIONS.filter(n => n.to === u.id);
+  if (!SELECTED_NOTIF && mine.length > 0) SELECTED_NOTIF = mine[0].id;
+  const active = mine.find(n => n.id === SELECTED_NOTIF);
+  return `
+    <div class="page-head">
+      <div>
+        <div class="page-title">Notifications</div>
+        <div class="page-sub">Simulated email inbox. In production these go to your real corporate email.</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="grid-template-columns:380px 1fr">
+      <div class="card" style="padding:0;max-height:70vh;overflow-y:auto">
+        ${mine.length === 0 ? '<div class="center muted" style="padding:30px">No notifications.</div>' :
+        mine.map(n => `
+          <div class="notif ${n.read?'':'unread'}" onclick="selectNotif('${n.id}')">
+            <div class="notif-sub">${n.subject}</div>
+            <div class="notif-prev">${n.body.substring(0,80).replace(/\\n/g,' ')}…</div>
+            <div class="notif-time">${n.time}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      ${active ? `
+        <div class="card">
+          <div class="small muted" style="font-family:monospace">
+            FROM: notifications@contactgroup.com<br>
+            TO: ${u.email}<br>
+            SENT: ${active.time}
+          </div>
+          <hr class="hr">
+          <div style="font-size:18px;font-weight:600;margin-bottom:12px">${active.subject}</div>
+          <div class="email-body">${active.body}</div>
+          ${active.link ? `<button class="btn btn-primary mt-2" onclick="openLink('${active.link}')">Open referenced record →</button>` : ''}
+          ${(() => {
+            // Show "Reply: I'm interested" for MD/CEO viewing Pipeline Alert emails
+            const isLeader = u.role === 'MD' || u.role === 'CEO';
+            const isPipelineAlert = active.subject && active.subject.includes('[Pipeline Alert]');
+            const linkPipelineId = active.link && active.link.startsWith('pipeline-detail/') ? active.link.split('/')[1] : null;
+            if (!isLeader || !isPipelineAlert || !linkPipelineId) return '';
+            const p = pipeline(linkPipelineId);
+            if (!p) return '';
+            const alreadyFlagged = p.interestedFlags && p.interestedFlags.some(f => f.userId === u.id);
+            if (alreadyFlagged) {
+              return `<div class="banner banner-success mt-2" style="margin-top:12px"><div>✓ You've already flagged this entry as a potential client.</div></div>`;
+            }
+            return `
+              <div class="banner banner-info mt-2" style="margin-top:12px;display:block">
+                <div style="margin-bottom:8px"><b>Reply to this email</b> to express interest in joining the visit:</div>
+                <button class="btn btn-success" onclick="replyInterested('${linkPipelineId}','${active.id}')">📧 Reply: I'm interested</button>
+              </div>
+            `;
+          })()}
+        </div>
+      ` : '<div class="card center muted" style="padding:40px">Select a notification to read.</div>'}
+    </div>
+  `;
+}
+function selectNotif(id) {
+  SELECTED_NOTIF = id;
+  const n = NOTIFICATIONS.find(x => x.id === id);
+  if (n) n.read = true;
+  paint();
+}
+function openLink(link) {
+  const [page, id] = link.split('/');
+  go(page, { id });
+}
+
+/* ============================================================
+   POST-RENDER WIRING — runs after each paint when needed
+   ============================================================ */
+function wireAfterPaint() {
+  if (STATE.page === 'ledger') {
+    refreshLedger();
+    $('#lq')?.addEventListener('input', e => { LEDGER_FILTER.q = e.target.value; refreshLedger(); });
+    $('#ls')?.addEventListener('change', e => { LEDGER_FILTER.status = e.target.value; refreshLedger(); });
+    $('#lc')?.addEventListener('change', e => { LEDGER_FILTER.companyId = e.target.value; refreshLedger(); });
+  }
+  if (STATE.page === 'pipeline-new') {
+    pnInitAttendees();
+    $('#pn-attend-search')?.addEventListener('input', pnSearchAttendees);
+    $('#pn-attend-search')?.addEventListener('focus', pnSearchAttendees);
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#pn-attend-search') && !e.target.closest('#pn-attend-dropdown')) {
+        const dd = document.getElementById('pn-attend-dropdown');
+        if (dd) dd.style.display = 'none';
+      }
+    });
+    $('#pn-visit')?.addEventListener('change', pnVisitChanged);
+  }
+}
+
+/* ============================================================
+   SERVER STATE + AUTO-PERSIST
+   ============================================================ */
+let __dataLoaded = false;
+let __lastSavedJSON = null;
+
+function snapshot() {
+  return JSON.stringify({ clients: CLIENTS, pipeline: PIPELINE, notifications: NOTIFICATIONS });
+}
+
+async function loadState() {
+  const r = await fetch('/api/state', { credentials: 'same-origin' });
+  if (!r.ok) throw new Error('not-authenticated');
+  const s = await r.json();
+  USERS = s.users; COMPANIES = s.companies; PRODUCTS = s.products;
+  BUNDLES = s.bundles; CLIENTS = s.clients; PIPELINE = s.pipeline;
+  NOTIFICATIONS = s.notifications;
+  STATE.userId = s.me.id;
+  __dataLoaded = true;
+  __lastSavedJSON = snapshot();
+}
+
+async function persist() {
+  if (!__dataLoaded || !STATE.userId) return;
+  const cur = snapshot();
+  if (cur === __lastSavedJSON) return;
+  const prev = __lastSavedJSON;
+  __lastSavedJSON = cur; // optimistic — avoids duplicate concurrent writes
+  try {
+    const r = await fetch('/api/state', {
+      method: 'PUT', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: cur,
+    });
+    if (!r.ok) __lastSavedJSON = prev; // allow retry on next change
+  } catch (e) {
+    __lastSavedJSON = prev;
+  }
+}
+
+// Override paint to add post-paint wiring + auto-persist
+const _paint = paint;
+paint = function() {
+  _paint();
+  wireAfterPaint();
+  persist();
+};
+
+// Safety nets so changes are never lost
+setInterval(persist, 2500);
+window.addEventListener('beforeunload', () => {
+  if (__dataLoaded && STATE.userId && snapshot() !== __lastSavedJSON && navigator.sendBeacon) {
+    navigator.sendBeacon('/api/state', new Blob([snapshot()], { type: 'application/json' }));
+  }
+});
+
+/* BOOT — resume existing session if present, else show login */
+async function init() {
+  try {
+    await loadState();
+    go('dashboard');
+  } catch (e) {
+    STATE.userId = null;
+    go('login');
+  }
+}
+init();
+</script>
+
+
+</body></html>

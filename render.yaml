@@ -1,0 +1,13 @@
+# Render Blueprint — deploys the Contact Group Platform as an always-on web service.
+# After connecting this repo on render.com, the URL will be:
+#   https://contact-group.onrender.com   (or contact-group-<suffix> if the name is taken)
+services:
+  - type: web
+    name: contact-group
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
