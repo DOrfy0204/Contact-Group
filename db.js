@@ -25,6 +25,9 @@ function freshStore() {
       clients: seed.CLIENTS,
       pipeline: seed.PIPELINE,
       notifications: seed.NOTIFICATIONS,
+      industries: seed.INDUSTRIES,
+      egyptCompanies: seed.EGYPT_COMPANIES,
+      recipients: seed.RECIPIENTS,
     },
   };
 }

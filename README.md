@@ -15,30 +15,47 @@ random address each time).
 
 ## Test credentials
 
-All pre-seeded demo accounts use the password **`Contact@123`**.
+Every account uses the password **`Contact@123`**. Usernames are the part of the
+work email before `@` (e.g. `john.saad` for John.Saad@Contact.eg).
 
-| Username     | Name            | Role             | Company |
-|--------------|-----------------|------------------|---------|
-| `h.mansour`  | Hala Mansour    | CEO              | Group   |
-| `k.hatem`    | Karim Hatem     | MD               | Group   |
-| `d.elsayed`  | Dina El Sayed   | Head of Products | Group   |
-| `y.fahmy`    | Youssef Fahmy   | RM               | FACT    |
-| `n.aziz`     | Nour Abdel Aziz | RM               | FACT    |
-| `o.khalil`   | Omar Khalil     | RM               | LEASE   |
-| `r.gamal`    | Rania Gamal     | RM               | MORT    |
-| `t.saad`     | Tamer Saad      | RM               | CRED    |
-| `m.naguib`   | Mariam Naguib   | RM               | INS     |
-| `a.sobhy`    | Ahmed Sobhy     | RM               | MOTOR   |
+| Username     | Name            | Role             | Notes |
+|--------------|-----------------|------------------|-------|
+| `doaa.orfy`  | Doaa Orfy       | **Admin**        | Full edit rights over every list/tab |
+| `d.elsayed`  | Dina El Sayed   | Head of Products | Validates new entries; edits lists |
+| `h.mansour`  | Hala Mansour    | CEO              | Group-wide view |
+| `k.hatem`    | Karim Hatem     | MD               | Group-wide view |
+| `y.fahmy`    | Youssef Fahmy   | RM (FACT)        | Owns demo pipeline |
+| `john.saad`  | John Saad       | Employee (C-Level) | Can insert entries |
+| `adel.kamel` | Adel Kamel      | Employee (Branch)  | Can insert entries |
 
-You can also **Register** a brand-new RM account from the login screen
-(password rules: 8+ characters, one uppercase, one number).
+**All 74 employees** in the directory (MD / C-level / Branch managers) have login
+accounts and can insert entries. You can also **Register** a new account.
+
+## Enhancements in this build
+
+- **Prospect name** = searchable dropdown backed by the Egypt company directory
+  (live OpenCorporates reconciliation, with a curated fallback list). If the
+  company isn't listed, pick **"Not included"** and type it.
+- **Industry** dropdown (from the Industries document) and **Products** multi-select
+  (from the Products document; Credit Card removed).
+- New prospect fields: **Commercial Register no., contact person, mobile, email.**
+- On save: the **whole leadership distribution list (74 people)** is notified and the
+  entry goes to the **Head of Products for validation**.
+- **HoP validation**: Approve, *Return — "please choose prospect name"* (when a
+  "Not included" prospect is actually in the directory), or Return with a mandatory
+  comment. Full comment/validation history on each entry.
+- After saving, the RM lands on the **Product Catalogue** (Bundles page emptied).
+- **Admin & Lists** tab: Admin/HoP edit the industries, products, Egypt source, and
+  notification recipients; all dropdowns update from these managed lists.
 
 ## Suggested test flow
 
-1. Sign in as an **RM** (e.g. `y.fahmy`) → see your book, create a **New Entry**.
-2. Sign out, sign in as **CEO** (`h.mansour`) → the new entry and its notification appear (shared data).
-3. As **Head of Products** (`d.elsayed`) → approve/return extension & Done Deal requests.
-4. Explore Master Ledger, Good to Go list, Companies, Product Catalogue, Bundles, Code Catalogue.
+1. Sign in as an **employee** (e.g. `john.saad`) → **New Entry** → search a prospect or
+   pick "Not included", fill the fields, save. You land on the Product Catalogue.
+2. Sign in as **Head of Products** (`d.elsayed`) → open the entry → Approve or Return
+   with a comment.
+3. Sign in as **Admin** (`doaa.orfy`) → **Admin & Lists** → add/remove an industry,
+   product, or recipient.
 
 ## Architecture
 

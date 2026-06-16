@@ -120,22 +120,86 @@ app.get('/api/state', requireAuth, (req, res) => {
     clients: store.data.clients,
     pipeline: store.data.pipeline,
     notifications: store.data.notifications,
+    industries: store.data.industries || [],
+    egyptCompanies: store.data.egyptCompanies || [],
+    recipients: store.data.recipients || [],
   });
+});
+
+// Egypt company lookup for the prospect-name dropdown.
+// Tries the live OpenCorporates reconciliation API (Egypt jurisdiction); falls
+// back to the seeded Egypt company list. Always returns a clean array of names.
+app.get('/api/companies/search', requireAuth, async (req, res) => {
+  const q = (req.query.q || '').toString().trim();
+  const store = getStore();
+  const seedList = store.data.egyptCompanies || [];
+  if (!q) return res.json({ source: 'seed', results: seedList.slice(0, 15).map(c => ({ name: c.name, crn: c.crn || '', jurisdiction: 'eg' })) });
+
+  // 1) Live OpenCorporates reconciliation (Egypt). Token optional via env.
+  try {
+    const token = process.env.OPENCORPORATES_API_TOKEN;
+    const url = 'https://opencorporates.com/reconcile/eg?query=' + encodeURIComponent(q) +
+      (token ? '&api_token=' + encodeURIComponent(token) : '');
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(url, { signal: ctrl.signal, headers: { 'Accept': 'application/json' } });
+    clearTimeout(timer);
+    if (r.ok) {
+      const data = await r.json();
+      const results = (data.result || []).slice(0, 10).map(x => ({
+        name: x.name, crn: (x.id || '').toString().replace(/^.*\//, ''), jurisdiction: 'eg', verified: true,
+      }));
+      if (results.length) return res.json({ source: 'opencorporates', results });
+    }
+  } catch (e) { /* fall through to seed */ }
+
+  // 2) Fallback: filter the seeded Egypt list.
+  const ql = q.toLowerCase();
+  const results = seedList.filter(c => c.name.toLowerCase().includes(ql)).slice(0, 12)
+    .map(c => ({ name: c.name, crn: c.crn || '', jurisdiction: 'eg' }));
+  res.json({ source: 'seed', results });
 });
 
 // Persist the mutable shared state (clients / pipeline / notifications).
 // POST is an alias used by navigator.sendBeacon on page unload.
 function saveState(req, res) {
   const store = getStore();
-  const { clients, pipeline, notifications } = req.body || {};
+  const { clients, pipeline, notifications, industries, products, egyptCompanies, recipients } = req.body || {};
   if (Array.isArray(clients)) store.data.clients = clients;
   if (Array.isArray(pipeline)) store.data.pipeline = pipeline;
   if (Array.isArray(notifications)) store.data.notifications = notifications;
+  // Admin/HoP-editable reference lists
+  if (Array.isArray(industries)) store.data.industries = industries;
+  if (Array.isArray(products)) store.data.products = products;
+  if (Array.isArray(egyptCompanies)) store.data.egyptCompanies = egyptCompanies;
+  if (Array.isArray(recipients)) store.data.recipients = recipients;
   save();
   res.json({ ok: true });
 }
 app.put('/api/state', requireAuth, saveState);
 app.post('/api/state', requireAuth, saveState);
+
+// Admin: create an employee login account (also becomes a notification recipient).
+app.post('/api/users', requireAuth, (req, res) => {
+  if (req.user.role !== 'Admin') return res.status(403).json({ error: 'Admin only.' });
+  const { name, email, group } = req.body || {};
+  if (!name || !email) return res.status(400).json({ error: 'Name and email are required.' });
+  const store = getStore();
+  let username = email.split('@')[0].toLowerCase();
+  let n = 1;
+  while (store.users.some(u => u.username === username)) username = email.split('@')[0].toLowerCase() + (++n);
+  const user = {
+    id: 'e_' + crypto.randomBytes(4).toString('hex'),
+    name: name.trim(), role: 'Employee', companyId: null, email: email.trim(),
+    username, jobTitle: group || 'Employee', group: group || 'Branch Manager',
+    passHash: bcrypt.hashSync('Contact@123', 10),
+  };
+  store.users.push(user);
+  store.data.recipients = store.data.recipients || [];
+  store.data.recipients.push({ id: user.id, name: user.name, email: user.email, group: user.group });
+  save();
+  res.json({ user: publicUser(user) });
+});
 
 // ---- Static SPA ----
 app.use(express.static(path.join(__dirname, 'public')));

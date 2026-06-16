@@ -9,3 +9,5 @@ reg.txt
 *.txt
 ghcli/
 gh.zip
+device.json
+deploy.js

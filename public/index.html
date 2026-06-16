@@ -503,6 +503,33 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+/* Prospect directory lookup */
+.lookup-dd { position:absolute; top:100%; left:0; right:0; max-height:280px; overflow-y:auto; background:var(--surface); border:1px solid var(--line-strong); border-radius:6px; z-index:60; margin-top:3px; box-shadow:var(--shadow-md); }
+.lookup-row { padding:9px 12px; cursor:pointer; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.lookup-row:hover { background:var(--primary-soft); }
+.lr-name { font-weight:500; font-size:13px; color:var(--ink); }
+.verified-tag { font-size:11px; color:var(--green); background:var(--green-soft); padding:2px 7px; border-radius:999px; white-space:nowrap; }
+.lookup-notinc { background:var(--surface-alt); }
+.lookup-notinc .lr-name { color:var(--primary); }
+.prospect-selected { margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+.ps-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:var(--green-soft); color:var(--green); border-radius:999px; font-size:13px; font-weight:600; }
+.ps-chip-warn { background:var(--yellow-soft); color:var(--yellow); }
+.ps-clear { color:var(--primary); cursor:pointer; font-size:12px; font-weight:500; text-decoration:underline; }
+/* Product multi-pick */
+.prod-pick { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:8px; }
+.prod-chip { display:flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid var(--line-strong); border-radius:7px; font-size:13px; cursor:pointer; background:var(--surface); }
+.prod-chip:hover { border-color:var(--primary); }
+.prod-chip input { accent-color:var(--primary); }
+/* Admin lists */
+.adm-table { width:100%; border-collapse:collapse; font-size:13px; }
+.adm-table th, .adm-table td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+.adm-row-input { display:flex; gap:8px; margin-top:10px; }
+.adm-row-input input, .adm-row-input select { flex:1; }
+.del-x { color:var(--red); cursor:pointer; font-weight:700; }
+.adm-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+.adm-tab { padding:8px 14px; border:1px solid var(--line); border-radius:7px; background:var(--surface); cursor:pointer; font-size:13px; font-weight:500; color:var(--ink-soft); }
+.adm-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
 </style>
 </head>
 <body>
@@ -613,6 +640,7 @@ const STATE = {
 
 // Data is loaded from the server after authentication (see loadState()).
 let COMPANIES = [], USERS = [], PRODUCTS = [], BUNDLES = [], CLIENTS = [], PIPELINE = [], NOTIFICATIONS = [];
+let INDUSTRIES = [], EGYPT_COMPANIES = [], RECIPIENTS = [];
 
 /* ============================================================
    HELPERS
@@ -656,6 +684,8 @@ function statusBadge(s) {
     'Pending HoP — Edit': 'badge-hop',
     'Pending HoP — Delete': 'badge-hop',
     'Pending HoP — Late Entry': 'badge-hop',
+    'Pending HoP — Validation': 'badge-hop',
+    'Returned to RM': 'badge-stagnant',
     'Done Deal': 'badge-conv',
     'Converted - Active Client': 'badge-conv',
     'Closed - Lost': 'badge-lost',
@@ -757,12 +787,12 @@ function renderLogin() {
         <div class="auth-demo">
           <div class="auth-demo-title">Demo accounts · password <code>Contact@123</code></div>
           <div class="auth-demo-grid">
-            <button class="demo-chip" data-u="h.mansour">Hala Mansour · CEO</button>
-            <button class="demo-chip" data-u="k.hatem">Karim Hatem · MD</button>
+            <button class="demo-chip" data-u="doaa.orfy">Doaa Orfy · Admin</button>
             <button class="demo-chip" data-u="d.elsayed">Dina El Sayed · Head of Products</button>
+            <button class="demo-chip" data-u="h.mansour">Hala Mansour · CEO</button>
             <button class="demo-chip" data-u="y.fahmy">Youssef Fahmy · RM (FACT)</button>
-            <button class="demo-chip" data-u="o.khalil">Omar Khalil · RM (LEASE)</button>
-            <button class="demo-chip" data-u="r.gamal">Rania Gamal · RM (MORT)</button>
+            <button class="demo-chip" data-u="john.saad">John Saad · Employee (C-Level)</button>
+            <button class="demo-chip" data-u="adel.kamel">Adel Kamel · Employee (Branch)</button>
           </div>
           <div class="auth-demo-hint">Click a chip to auto-fill, then press Sign In.</div>
         </div>
@@ -883,7 +913,7 @@ function renderSidebar() {
         <div class="nav-item ${STATE.page==='companies'?'active':''}" data-go="companies"><span class="icon">▥</span>Companies</div>
         <div class="nav-item ${STATE.page==='catalogue'?'active':''}" data-go="catalogue"><span class="icon">▣</span>Product Catalogue</div>
         <div class="nav-item ${STATE.page==='bundles'?'active':''}" data-go="bundles"><span class="icon">◫</span>Bundles</div>
-        <div class="nav-item ${STATE.page==='codes'?'active':''}" data-go="codes"><span class="icon">#</span>Code Catalogue</div>
+        <div class="nav-item ${STATE.page==='codes'?'active':''}" data-go="codes"><span class="icon">⚙</span>Admin &amp; Lists</div>
       </div>
       <div class="sidebar-foot">
         <a onclick="signOut()">Sign out</a>
@@ -926,7 +956,7 @@ function renderTopbar() {
     'product-detail': 'Product Details',
     'bundles': 'Bundles',
     'bundle-detail': 'Bundle Details',
-    'codes': 'Code Catalogue',
+    'codes': 'Admin & Lists',
     'inbox': 'Notifications',
   };
   return `
@@ -953,9 +983,9 @@ function renderTopbar() {
    ============================================================ */
 function renderDashboard() {
   const u = me();
-  const isLeader = ['CEO','MD'].includes(u.role);
+  const isLeader = ['CEO','MD','Admin'].includes(u.role);
   const isHoP = u.role === 'Head of Products';
-  const isRm = u.role === 'RM';
+  const isRm = u.role === 'RM' || u.role === 'Employee';
 
   if (isLeader) return renderLeaderDash(u);
   if (isHoP) return renderHopDash(u);
@@ -1065,7 +1095,7 @@ function renderRmDash(u) {
     <div class="page-head">
       <div>
         <div class="page-title">Welcome, ${u.name.split(' ')[0]}</div>
-        <div class="page-sub">${company(u.companyId).name} · Your book at a glance</div>
+        <div class="page-sub">${u.companyId ? company(u.companyId).name + ' · ' : ''}${u.role === 'Employee' ? (u.jobTitle || 'Employee') + ' · ' : ''}Your book at a glance</div>
       </div>
       <div class="page-actions">
         <button class="btn btn-primary" onclick="go('pipeline-new')">+ New pipeline entry</button>
@@ -1573,6 +1603,17 @@ function renderPipelineDetail(id) {
       <div><b>This entry is on the Good to Go list.</b> No update was made within the lifecycle window. Any RM may now request to re-engage. MD and CEO have been notified.</div>
     </div>`;
   }
+  if (p.status === 'Pending HoP — Validation') {
+    banners += `<div class="banner banner-warn">
+      <div><b>Pending Head of Products validation.</b> ${p.inList === false ? 'The RM marked this prospect as <b>NOT in the directory</b> — verify whether it actually exists. If it does, return it with “Please choose prospect name.”' : 'Prospect selected from the directory.'} The HoP validates the whole case before it proceeds.</div>
+    </div>`;
+  }
+  if (p.status === 'Returned to RM') {
+    const last = (p.comments || []).slice().reverse().find(c => c.type === 'return');
+    banners += `<div class="banner banner-warn">
+      <div><b>Returned to RM by Head of Products.</b>${last ? ' Comment: <i>"' + last.text + '"</i>' : ''} Address the comment and resubmit for validation.</div>
+    </div>`;
+  }
 
   // Meeting outcome prompt — visit date has passed but no outcome recorded yet
   // Only the entrant or responsible RM can record it
@@ -1618,9 +1659,13 @@ function renderPipelineDetail(id) {
       <div class="card">
         <div class="card-title">Negotiation details</div>
         <dl class="dl">
-          <dt>Prospect</dt><dd>${p.prospect}</dd>
+          <dt>Prospect</dt><dd>${p.prospect}${p.inList === false ? ' <span class="small" style="color:var(--yellow)">· not in directory (validate)</span>' : (p.inList ? ' <span class="small" style="color:var(--green)">· from directory</span>' : '')}</dd>
           <dt>Industry</dt><dd>${p.industry}</dd>
-          <dt>Products of interest</dt><dd>${p.productsOfInterest.length ? p.productsOfInterest.map(id => product(id).name).join(', ') : '—'}</dd>
+          <dt>Commercial Register</dt><dd>${p.commercialRegister || '—'}</dd>
+          <dt>Contact person</dt><dd>${p.contactPerson || '—'}</dd>
+          <dt>Contact mobile</dt><dd>${p.contactMobile || '—'}</dd>
+          <dt>Contact email</dt><dd>${p.contactEmail ? `<a href="mailto:${p.contactEmail}" style="color:var(--primary);text-decoration:none">${p.contactEmail}</a>` : '—'}</dd>
+          <dt>Products of interest</dt><dd>${(p.productsOfInterest && p.productsOfInterest.length) ? p.productsOfInterest.map(id => (product(id)||{}).name).filter(Boolean).join(', ') : '—'}</dd>
           <dt>Expected deal value</dt><dd>${fmtMoneyFull(p.value)}</dd>
           <dt>Expected close date</dt><dd>${p.expectedClose}</dd>
           <dt>Visit date</dt><dd>${p.visitDate || '—'}${p.visitDate && new Date(p.visitDate) < new Date(new Date().toDateString()) && !p.meetingOutcome ? ' <span class="small" style="color:var(--orange)">· past — outcome not recorded</span>' : ''}</dd>
@@ -1661,6 +1706,11 @@ function renderPipelineDetail(id) {
           <hr class="hr">
           <div style="font-size:13px;font-weight:600;margin-bottom:10px">Head of Products review</div>
           <div class="flex" style="flex-wrap:wrap;gap:8px">
+            ${p.status === 'Pending HoP — Validation' ? `
+              <button class="btn btn-success" onclick="hopApproveValidation('${p.id}')">Approve — case validated</button>
+              ${p.inList === false ? `<button class="btn" onclick="hopReturnChooseName('${p.id}')">Return — “please choose prospect name”</button>` : ''}
+              <button class="btn btn-danger" onclick="hopReturnEntry('${p.id}')">Return to RM (with comment)</button>
+            ` : ''}
             ${p.status === 'Pending HoP — Extend' ? `
               <button class="btn btn-success" onclick="hopApproveExtend('${p.id}')">Approve extension</button>
               <button class="btn btn-danger" onclick="hopReject('${p.id}','extend')">Reject — close entry</button>
@@ -1688,6 +1738,7 @@ function renderPipelineDetail(id) {
           <hr class="hr">
           <div style="font-size:13px;font-weight:600;margin-bottom:10px">Manage entry</div>
           <div class="flex" style="gap:8px;flex-wrap:wrap">
+            ${p.status === 'Returned to RM' ? `<button class="btn btn-primary" onclick="resubmitValidation('${p.id}')">Resubmit for validation</button>` : ''}
             <button class="btn" onclick="openEditModal('${p.id}')">Edit details</button>
             <button class="btn btn-danger" onclick="requestDelete('${p.id}')">Request delete</button>
           </div>
@@ -1762,7 +1813,86 @@ function renderPipelineDetail(id) {
         <div class="small muted" style="padding:14px 0;text-align:center">No documents attached yet${!isClosed ? '. Click "Upload document" to add supporting files (contracts, proposals, correspondence, etc.).' : '.'}</div>
       `}
     </div>
+
+    <div class="card mt-2">
+      <div class="card-title">Comments &amp; validation history</div>
+      ${(p.comments && p.comments.length) ? p.comments.map(c => `
+        <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+          <div class="flex-between"><div style="font-weight:600;font-size:12.5px">${user(c.by)?.name || '—'} <span class="small muted">· ${c.role || ''}</span></div><div class="small muted">${c.at || ''}</div></div>
+          <div style="font-size:13px;margin-top:3px">${c.type === 'return' ? '↩ ' : c.type === 'approve' ? '✓ ' : ''}${c.text}</div>
+        </div>
+      `).join('') : '<div class="small muted" style="padding:10px 0">No comments yet.</div>'}
+      ${!isClosed ? `
+        <div class="adm-row-input">
+          <input id="cmt-input" type="text" placeholder="Add a comment…">
+          <button class="btn btn-primary" onclick="addComment('${p.id}')">Add</button>
+        </div>` : ''}
+    </div>
   `;
+}
+
+/* ---- HoP validation + comment handlers ---- */
+function addCommentToEntry(p, text, type) {
+  if (!p.comments) p.comments = [];
+  const u = me();
+  p.comments.push({ by: u.id, role: u.role, text, type: type || 'note', at: todayLabel() });
+}
+function notifyEntrant(p, subject, body) {
+  const to = p.enteredBy || p.rmId;
+  const ts = Date.now();
+  NOTIFICATIONS.unshift({ id: 'n_' + ts + '_e', to, subject, body, time: 'just now', read: false, link: `pipeline-detail/${p.id}` });
+  if (p.rmId && p.rmId !== to) NOTIFICATIONS.unshift({ id: 'n_' + ts + '_e2', to: p.rmId, subject, body, time: 'just now', read: false, link: `pipeline-detail/${p.id}` });
+}
+function hopApproveValidation(id) {
+  const p = pipeline(id); if (!p) return;
+  const note = prompt('Optional approval note (visible to the RM):', '');
+  if (note === null) return;
+  if (note.trim()) addCommentToEntry(p, note.trim(), 'approve');
+  p.status = 'First Meeting';
+  p.lastUpdate = todayLabel();
+  notifyEntrant(p, `[Validated] ${p.prospect} approved`, `Your pipeline entry "${p.prospect}" has been validated by ${me().name} (Head of Products) and is now active (First Meeting).${note.trim() ? '\n\nNote: "' + note.trim() + '"' : ''}`);
+  alert('Entry validated and set to "First Meeting".');
+  go('pipeline-detail', { id });
+}
+function hopReturnChooseName(id) {
+  const p = pipeline(id); if (!p) return;
+  const text = 'Please choose prospect name — this company IS in the directory; select it from the dropdown instead of free text.';
+  addCommentToEntry(p, text, 'return');
+  p.status = 'Returned to RM';
+  p.lastUpdate = todayLabel();
+  notifyEntrant(p, `[Returned] ${p.prospect} — please choose prospect name`, `${me().name} (Head of Products) returned your entry.\n\nReason: ${text}\n\nPlease re-open it, pick the prospect from the directory, and resubmit.`);
+  alert('Returned to RM with comment: "Please choose prospect name."');
+  go('pipeline-detail', { id });
+}
+function hopReturnEntry(id) {
+  const p = pipeline(id); if (!p) return;
+  const text = prompt('Reason for returning this entry to the RM (required):', '');
+  if (text === null) return;
+  if (!text.trim()) { alert('A comment is required to return the entry.'); return; }
+  addCommentToEntry(p, text.trim(), 'return');
+  p.status = 'Returned to RM';
+  p.lastUpdate = todayLabel();
+  notifyEntrant(p, `[Returned] ${p.prospect} returned for revision`, `${me().name} (Head of Products) returned your entry for revision.\n\nComment: "${text.trim()}"\n\nPlease address it and resubmit for validation.`);
+  alert('Entry returned to RM with your comment.');
+  go('pipeline-detail', { id });
+}
+function resubmitValidation(id) {
+  const p = pipeline(id); if (!p) return;
+  p.status = 'Pending HoP — Validation';
+  p.lastUpdate = todayLabel();
+  addCommentToEntry(p, 'Resubmitted for validation.', 'note');
+  NOTIFICATIONS.unshift({ id: 'n_' + Date.now() + '_hop', to: 'u_hop', subject: `[Validation Required] ${p.prospect} resubmitted`, body: `${me().name} resubmitted "${p.prospect}" for validation.`, time: 'just now', read: false, link: `pipeline-detail/${id}` });
+  alert('Resubmitted to Head of Products for validation.');
+  go('pipeline-detail', { id });
+}
+function addComment(id) {
+  const p = pipeline(id); if (!p) return;
+  const el = document.getElementById('cmt-input');
+  const text = el ? el.value.trim() : '';
+  if (!text) { alert('Please type a comment.'); return; }
+  addCommentToEntry(p, text, 'note');
+  p.lastUpdate = todayLabel();
+  go('pipeline-detail', { id });
 }
 
 /* Pipeline action handlers (full lifecycle + HoP validation) */
@@ -2518,49 +2648,74 @@ function runWeeklyReminders() {
 
 function renderPipelineNew() {
   const u = me();
-  const isRm = u.role === 'RM';
-  const allRms = USERS.filter(x => x.role === 'RM');
+  const isOwner = u.role === 'RM' || u.role === 'Employee';
+  const allRms = USERS.filter(x => x.role === 'RM' || x.role === 'Employee');
   return `
     <div class="page-head">
       <div>
         <div class="page-title">New Pipeline Entry</div>
-        <div class="page-sub">An automated email will be sent to MD and CEO upon save.</div>
+        <div class="page-sub">On save, the whole group leadership list is notified and the entry is sent to the Head of Products for validation.</div>
       </div>
     </div>
 
-    <div class="card" style="max-width:780px">
-      <div class="form-grid">
-        <div class="field">
-          <label>Prospect name <span class="req">*</span></label>
-          <input id="pn-name" type="text" placeholder="Legal name of the prospect">
+    <div class="card" style="max-width:820px">
+      <div class="field">
+        <label>Prospect name <span class="req">*</span></label>
+        <input type="hidden" id="pn-name">
+        <input type="hidden" id="pn-inlist" value="">
+        <div id="pn-prospect-selected" class="prospect-selected" style="display:none"></div>
+        <div style="position:relative">
+          <input id="pn-prospect-search" type="text" autocomplete="off" placeholder="Search the Egyptian companies directory…">
+          <div id="pn-prospect-dropdown" class="lookup-dd" style="display:none"></div>
         </div>
+        <div class="hint">Pick a verified company from the directory. If it isn't listed, choose <b>“Not included”</b> and type the name — the Head of Products will validate it.</div>
+        <div id="pn-prospect-free" style="display:none;margin-top:8px">
+          <input id="pn-name-free" type="text" placeholder="Type the prospect's legal name (not in directory)">
+        </div>
+      </div>
+
+      <div class="form-grid mt-2">
         <div class="field">
           <label>Industry / Sector <span class="req">*</span></label>
-          <input id="pn-ind" type="text" placeholder="e.g., Logistics, Manufacturing">
+          <select id="pn-ind">
+            <option value="">Select an industry…</option>
+            ${INDUSTRIES.map(i => `<option value="${i.name}">${i.name}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Commercial Register no.</label>
+          <input id="pn-cr" type="text" placeholder="e.g., CR-123456">
+        </div>
+        <div class="field">
+          <label>Contact person name</label>
+          <input id="pn-contact" type="text" placeholder="Full name of the contact person">
+        </div>
+        <div class="field">
+          <label>Contact mobile</label>
+          <input id="pn-mobile" type="text" placeholder="+20 1xx xxx xxxx">
+        </div>
+        <div class="field">
+          <label>Contact email</label>
+          <input id="pn-email" type="email" placeholder="name@company.com">
         </div>
         <div class="field">
           <label>Group company <span class="req">*</span></label>
           <select id="pn-co">
             ${COMPANIES.map(co => `<option value="${co.id}" ${co.id === u.companyId ? 'selected' : ''}>${co.name} (${co.code})</option>`).join('')}
           </select>
-          <div class="hint">Which company in the group should own this negotiation</div>
         </div>
         <div class="field">
-          <label>Responsible RM <span class="req">*</span></label>
-          ${isRm ? `
+          <label>Responsible RM / Employee <span class="req">*</span></label>
+          ${isOwner ? `
             <input type="text" value="${u.name}" disabled>
             <input id="pn-rm" type="hidden" value="${u.id}">
           ` : `
             <select id="pn-rm">
-              <option value="">Select an RM…</option>
-              ${allRms.map(r => `<option value="${r.id}">${r.name} · ${company(r.companyId).code}</option>`).join('')}
+              <option value="">Select…</option>
+              ${allRms.map(r => `<option value="${r.id}">${r.name}${r.companyId ? ' · ' + company(r.companyId).code : ' · ' + (r.group||'Employee')}</option>`).join('')}
             </select>
-            <div class="hint">As ${u.role}, you can assign this entry to any RM in the group.</div>
+            <div class="hint">As ${u.role}, you can assign this entry to anyone in the group.</div>
           `}
-        </div>
-        <div class="field">
-          <label>Products of interest <span class="req">*</span></label>
-          <input id="pn-prods" type="text" placeholder="e.g., Working Capital Loan, Cash Management">
         </div>
         <div class="field">
           <label>Expected deal value (EGP) <span class="req">*</span></label>
@@ -2569,11 +2724,17 @@ function renderPipelineNew() {
         <div class="field">
           <label>Visit date <span class="req">*</span></label>
           <input id="pn-visit" type="date">
-          <div class="hint">Future date = entry saves normally. Past date = locked for HoP review (entries should be created before the visit).</div>
         </div>
         <div class="field">
           <label>Expected close date <span class="req">*</span></label>
           <input id="pn-date" type="date">
+        </div>
+      </div>
+
+      <div class="field mt-2">
+        <label>Products of interest <span class="req">*</span></label>
+        <div id="pn-prods-box" class="prod-pick">
+          ${PRODUCTS.map(p => `<label class="prod-chip"><input type="checkbox" name="pn-prod" value="${p.id}"> ${p.name}</label>`).join('')}
         </div>
       </div>
 
@@ -2620,12 +2781,12 @@ function renderPipelineNew() {
       </div>
 
       <div class="banner banner-info mt-2">
-        <div>📧 <b>Note:</b> Saving this entry will automatically email <b>${user('u_md').name} (MD)</b> and <b>${user('u_ceo').name} (CEO)</b> with the negotiation details and an invitation to coordinate a joint client visit.</div>
+        <div>📧 <b>Note:</b> Saving notifies the full group leadership distribution list (<b>${RECIPIENTS.length}</b> recipients — MD, C-level, and Branch managers) and routes the entry to the <b>Head of Products</b> for validation. After saving, you'll be taken to the Product Catalogue to consider cross-sell opportunities.</div>
       </div>
 
       <div class="flex mt-2" style="justify-content:flex-end">
         <button class="btn" onclick="go('pipeline')">Cancel</button>
-        <button class="btn btn-primary" onclick="savePipeline()">Save & alert leadership</button>
+        <button class="btn btn-primary" onclick="savePipeline()">Save & notify leadership</button>
       </div>
     </div>
   `;
@@ -2713,47 +2874,115 @@ function pnVisitChanged() {
   block.style.display = visit < today ? 'block' : 'none';
 }
 
+/* ---- Prospect-name directory lookup (Egypt) ---- */
+let PN_PROSPECT_TIMER = null;
+
+function pnProspectSearch() {
+  const input = document.getElementById('pn-prospect-search');
+  const dd = document.getElementById('pn-prospect-dropdown');
+  if (!input || !dd) return;
+  const q = input.value.trim();
+  clearTimeout(PN_PROSPECT_TIMER);
+  PN_PROSPECT_TIMER = setTimeout(async () => {
+    let results = [];
+    try {
+      const r = await fetch('/api/companies/search?q=' + encodeURIComponent(q), { credentials: 'same-origin' });
+      if (r.ok) results = (await r.json()).results || [];
+    } catch (e) { /* fall back to local */ }
+    if (!results.length) {
+      const ql = q.toLowerCase();
+      results = EGYPT_COMPANIES.filter(c => c.name.toLowerCase().includes(ql)).slice(0, 12)
+        .map(c => ({ name: c.name, crn: c.crn || '' }));
+    }
+    const rows = results.map(c =>
+      `<div class="lookup-row" onclick='pnPickProspect(${JSON.stringify(c).replace(/'/g, "&#39;")})'>
+         <div><div class="lr-name">${c.name}</div>${c.crn ? `<div class="small muted">CR ${c.crn}</div>` : ''}</div>
+         ${c.verified ? '<span class="verified-tag">✓ verified</span>' : ''}
+       </div>`).join('');
+    dd.innerHTML = rows +
+      `<div class="lookup-row lookup-notinc" onclick="pnPickNotIncluded()">
+         <div class="lr-name">➕ Not included — type the name manually</div>
+         <div class="small muted">The Head of Products will validate it</div>
+       </div>`;
+    dd.style.display = 'block';
+  }, 250);
+}
+
+function pnPickProspect(c) {
+  document.getElementById('pn-name').value = c.name;
+  document.getElementById('pn-inlist').value = 'true';
+  if (c.crn && document.getElementById('pn-cr') && !document.getElementById('pn-cr').value) {
+    document.getElementById('pn-cr').value = c.crn;
+  }
+  const sel = document.getElementById('pn-prospect-selected');
+  sel.innerHTML = `<span class="ps-chip">✓ ${c.name} <span class="small muted">(from directory)</span></span> <a class="ps-clear" onclick="pnClearProspect()">change</a>`;
+  sel.style.display = 'block';
+  document.getElementById('pn-prospect-search').style.display = 'none';
+  document.getElementById('pn-prospect-dropdown').style.display = 'none';
+  document.getElementById('pn-prospect-free').style.display = 'none';
+}
+
+function pnPickNotIncluded() {
+  document.getElementById('pn-inlist').value = 'false';
+  document.getElementById('pn-name').value = '';
+  const sel = document.getElementById('pn-prospect-selected');
+  sel.innerHTML = `<span class="ps-chip ps-chip-warn">⚠ Not in directory — typing manually</span> <a class="ps-clear" onclick="pnClearProspect()">change</a>`;
+  sel.style.display = 'block';
+  document.getElementById('pn-prospect-search').style.display = 'none';
+  document.getElementById('pn-prospect-dropdown').style.display = 'none';
+  const free = document.getElementById('pn-prospect-free');
+  free.style.display = 'block';
+  document.getElementById('pn-name-free').focus();
+}
+
+function pnClearProspect() {
+  document.getElementById('pn-inlist').value = '';
+  document.getElementById('pn-name').value = '';
+  document.getElementById('pn-name-free').value = '';
+  document.getElementById('pn-prospect-selected').style.display = 'none';
+  document.getElementById('pn-prospect-free').style.display = 'none';
+  const s = document.getElementById('pn-prospect-search');
+  s.style.display = 'block'; s.value = ''; s.focus();
+}
+
 function savePipeline() {
-  const name = $('#pn-name').value.trim();
+  const inListVal = $('#pn-inlist').value;            // 'true' | 'false' | ''
+  const notIncluded = inListVal === 'false';
+  const name = notIncluded ? ($('#pn-name-free').value || '').trim() : ($('#pn-name').value || '').trim();
   const ind = $('#pn-ind').value.trim();
   const coId = $('#pn-co').value;
   const rmId = $('#pn-rm').value;
-  const prods = $('#pn-prods').value.trim();
+  const prods = Array.from(document.querySelectorAll('input[name="pn-prod"]:checked')).map(c => c.value);
   const val = parseFloat($('#pn-val').value);
   const visitDate = $('#pn-visit').value;
   const date = $('#pn-date').value;
   const sum = $('#pn-sum').value.trim();
+  const cr = ($('#pn-cr').value || '').trim();
+  const contactPerson = ($('#pn-contact').value || '').trim();
+  const contactMobile = ($('#pn-mobile').value || '').trim();
+  const contactEmail = ($('#pn-email').value || '').trim();
 
-  if (!name || !ind || !coId || !rmId || !prods || !val || !visitDate || !date || !sum) {
-    alert('Please complete all required fields, including the visit date.');
+  if (inListVal === '') { alert('Please choose a prospect name from the directory, or select “Not included” and type it.'); return; }
+  if (!name) { alert('Please enter the prospect name.'); return; }
+  if (!ind || !coId || !rmId || !prods.length || !val || !visitDate || !date || !sum) {
+    alert('Please complete all required fields (industry, company, responsible person, at least one product, value, dates, and summary).');
     return;
   }
-  if (PN_ATTENDEES.length === 0) {
-    alert('Please add at least one attendee.');
-    return;
-  }
+  if (PN_ATTENDEES.length === 0) { alert('Please add at least one attendee.'); return; }
 
-  // Determine if this is a late entry
+  // Late entry: visit date in the past
   const visit = new Date(visitDate);
-  const todayDt = new Date();
-  todayDt.setHours(0,0,0,0);
+  const todayDt = new Date(); todayDt.setHours(0,0,0,0);
   const isLate = visit < todayDt;
-
   let lateData = null;
   if (isLate) {
     const closure = $('#pn-late-closure').value;
-    const reason = $('#pn-late-reason').value.trim();
-    const minutes = $('#pn-late-minutes').value.trim();
+    const reason = ($('#pn-late-reason').value || '').trim();
+    const minutes = ($('#pn-late-minutes').value || '').trim();
     const fileEl = $('#pn-late-doc');
     const fileName = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0].name : null;
-    if (!closure || !reason) {
-      alert('Late entry requires a closure date and a reason.');
-      return;
-    }
-    if (!minutes && !fileName) {
-      alert('Late entry requires either minutes of meeting or an uploaded call report.');
-      return;
-    }
+    if (!closure || !reason) { alert('Late entry requires a closure date and a reason.'); return; }
+    if (!minutes && !fileName) { alert('Late entry requires either minutes of meeting or an uploaded call report.'); return; }
     lateData = { closure, reason, minutes, fileName };
   }
 
@@ -2761,78 +2990,56 @@ function savePipeline() {
   const today = new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
   const newP = {
     id: 'pl_' + Date.now(),
-    prospect: name, industry: ind, productsOfInterest: [],
+    prospect: name, inList: !notIncluded, industry: ind, productsOfInterest: prods,
     value: val, summary: sum, expectedClose: date, visitDate: visitDate,
+    commercialRegister: cr, contactPerson, contactMobile, contactEmail,
     attendees: PN_ATTENDEES.slice(),
     rmId: rmId, enteredBy: u.id, companyId: coId,
-    status: isLate ? 'Pending HoP — Late Entry' : 'First Meeting',
+    status: 'Pending HoP — Validation',
+    comments: [],
     lastUpdate: today, createdAt: today,
   };
   if (isLate) {
-    newP.lateEntry = {
-      closureDate: lateData.closure,
-      reason: lateData.reason,
-      minutes: lateData.minutes,
-      callReport: lateData.fileName,
-      requestedAt: today,
-      requestedBy: u.id,
-    };
-    // Pre-populate the meeting outcome since the meeting already happened
-    newP.meetingOutcome = {
-      closureDate: lateData.closure,
-      minutes: lateData.minutes,
-      callReport: lateData.fileName,
-      recordedAt: today,
-    };
+    newP.lateEntry = { closureDate: lateData.closure, reason: lateData.reason, minutes: lateData.minutes, callReport: lateData.fileName, requestedAt: today, requestedBy: u.id };
+    newP.meetingOutcome = { closureDate: lateData.closure, minutes: lateData.minutes, callReport: lateData.fileName, recordedAt: today };
   }
   PIPELINE.unshift(newP);
 
   const responsibleRm = user(rmId);
-  const createdByLine = u.id === rmId ? '' : `\nEntered by: ${u.name} (${u.role})`;
-  const attendeesLine = `\nAttendees: ${PN_ATTENDEES.map(id => user(id).name).join(', ')}`;
-  const visitLine = `\nVisit date: ${visitDate}${isLate ? ' (in the past — Pending HoP — Late Entry)' : ''}`;
+  const prodNames = prods.map(id => (product(id)||{}).name).filter(Boolean).join(', ');
+  const ts = Date.now();
 
-  // Notify MD and CEO
-  ['u_md','u_ceo'].forEach(rid => {
+  // 1) Validation request to the Head of Products
+  NOTIFICATIONS.unshift({
+    id: 'n_' + ts + '_hop', to: 'u_hop',
+    subject: `[Validation Required] ${name} — ${company(coId).code}`,
+    body: `A new pipeline entry needs your validation.\n\nProspect: ${name}${notIncluded ? '  (RM marked: NOT in directory — please verify)' : '  (selected from directory)'}\nIndustry: ${ind}\nProducts: ${prodNames}\nEstimated Value: ${fmtMoneyFull(val)}\nResponsible: ${responsibleRm.name}\nEntered by: ${u.name} (${u.role})\nCommercial Register: ${cr || '—'}\nContact: ${contactPerson || '—'} · ${contactMobile || '—'} · ${contactEmail || '—'}\n\nValidate the whole case, then Approve or Return to the RM with a comment.`,
+    time: 'just now', read: false, link: `pipeline-detail/${newP.id}`
+  });
+
+  // 2) Notify the entire leadership distribution list (MD / C-level / Branch managers)
+  RECIPIENTS.forEach((r, i) => {
     NOTIFICATIONS.unshift({
-      id: 'n_' + Date.now() + '_' + rid,
-      to: rid,
-      subject: `[Pipeline Alert] New Client Negotiation – ${name} – ${company(coId).code}`,
-      body: `A new pipeline entry has been created.\n\nProspect: ${name}\nIndustry: ${ind}\nProducts: ${prods}\nEstimated Value: ${fmtMoneyFull(val)}\nResponsible RM: ${responsibleRm.name}\nCompany: ${company(coId).name}${visitLine}${attendeesLine}${createdByLine}\n\nThe RM invites you to consider a joint client visit.`,
+      id: 'n_' + ts + '_r' + i, to: r.id,
+      subject: `[New Prospect] ${name} — ${ind}`,
+      body: `A new prospect has been entered into the pipeline.\n\nProspect: ${name}\nIndustry: ${ind}\nProducts of interest: ${prodNames}\nEstimated Value: ${fmtMoneyFull(val)}\nResponsible: ${responsibleRm.name}\nEntered by: ${u.name}\n\nThe entry is pending Head of Products validation.`,
       time: 'just now', read: false, link: `pipeline-detail/${newP.id}`
     });
   });
 
-  // If late entry, notify HoP
-  if (isLate) {
-    NOTIFICATIONS.unshift({
-      id: 'n_' + Date.now() + '_hop',
-      to: 'u_hop',
-      subject: `[Action Required] Late pipeline entry — ${name}`,
-      body: `${u.name} has submitted a pipeline entry AFTER the visit date — this requires your validation.\n\nProspect: ${name}\nVisit date: ${visitDate} (already passed)\nClosure date claimed: ${lateData.closure}\nReason for late entry: "${lateData.reason}"\n\nMinutes provided: ${lateData.minutes ? 'Yes' : 'No'}\nCall report uploaded: ${lateData.fileName || 'No'}\n\nPlease review the entry and approve or reject. Entries should be created before the visit, not after.`,
-      time: 'just now', read: false, link: `pipeline-detail/${newP.id}`
-    });
-  }
-
-  // If created on behalf, notify the assigned RM
+  // 3) If created on behalf of someone else, notify them
   if (u.id !== rmId) {
     NOTIFICATIONS.unshift({
-      id: 'n_' + Date.now() + '_rm',
-      to: rmId,
+      id: 'n_' + ts + '_rm', to: rmId,
       subject: `[New Pipeline Assigned] ${name} assigned to you`,
-      body: `${u.name} (${u.role}) has created a new pipeline entry and assigned it to you.\n\nProspect: ${name}\nIndustry: ${ind}\nValue: ${fmtMoneyFull(val)}\nVisit date: ${visitDate}\n\nPlease review the entry and continue the negotiation.\n\nNote: Edit and delete permissions are held by ${u.name} (the original entrant).`,
+      body: `${u.name} (${u.role}) created a new pipeline entry and assigned it to you.\n\nProspect: ${name}\nIndustry: ${ind}\nValue: ${fmtMoneyFull(val)}\n\nIt is pending Head of Products validation.`,
       time: 'just now', read: false, link: `pipeline-detail/${newP.id}`
     });
   }
 
-  if (isLate) {
-    alert(`Pipeline entry saved as "Pending HoP — Late Entry".\n\nThe Head of Products has been notified to review and approve. The entry is locked until decision.`);
-    go('pipeline-detail', { id: newP.id });
-  } else {
-    alert('Pipeline entry saved with status "First Meeting". Email notifications sent to MD and CEO.' + (u.id !== rmId ? ` ${responsibleRm.name} has also been notified.` : '') + '\n\nReminder: as a Contact Group RM you can introduce all corporate products across the group. The next page shows the bundles you can pitch to this prospect.');
-    STATE.justCreatedPipeline = newP.id;
-    go('bundles');
-  }
+  alert(`Prospect "${name}" saved and sent to the Head of Products for validation.\n\n${RECIPIENTS.length} leadership recipients were notified.\n\nNext: the Product Catalogue — review cross-sell products you can pitch to this prospect.`);
+  STATE.justCreatedPipeline = newP.id;
+  go('catalogue');
 }
 
 /* ============================================================
@@ -2929,13 +3136,22 @@ function renderCompanyDetail(id) {
    PRODUCT CATALOGUE
    ============================================================ */
 function renderCatalogue() {
+  const justCreated = STATE.justCreatedPipeline ? pipeline(STATE.justCreatedPipeline) : null;
+  STATE.justCreatedPipeline = null; // show once
   return `
     <div class="page-head">
       <div>
         <div class="page-title">Product Catalogue</div>
         <div class="page-sub">All products offered across the group, with referral contacts</div>
       </div>
+      ${justCreated ? `<div class="page-actions"><button class="btn" onclick="go('pipeline-detail',{id:'${justCreated.id}'})">View pipeline entry →</button></div>` : ''}
     </div>
+
+    ${justCreated ? `
+      <div class="banner banner-success mb-2">
+        <div><b>Pipeline entry "${justCreated.prospect}" saved and sent to the Head of Products for validation.</b> As a Contact Group RM you can introduce all corporate products across the group — review the catalogue below and pick the products that best fit ${justCreated.prospect}.</div>
+      </div>
+    ` : ''}
 
     <div class="grid-3">
       ${PRODUCTS.map(p => `
@@ -3006,42 +3222,20 @@ function renderProductDetail(id) {
   `;
 }
 
-/* BUNDLES */
+/* BUNDLES — intentionally empty for now (per requirement). */
 function renderBundles() {
-  const justCreated = STATE.justCreatedPipeline ? pipeline(STATE.justCreatedPipeline) : null;
-  // Clear the flag after reading once — fresh visits won't show the banner
-  STATE.justCreatedPipeline = null;
-
   return `
     <div class="page-head">
       <div>
         <div class="page-title">Bundles</div>
         <div class="page-sub">Pre-packaged combinations of products available across the group</div>
       </div>
-      ${justCreated ? `<div class="page-actions"><button class="btn" onclick="go('pipeline-detail',{id:'${justCreated.id}'})">View pipeline entry →</button></div>` : ''}
     </div>
 
-    ${justCreated ? `
-      <div class="banner banner-success">
-        <div><b>Pipeline entry "${justCreated.prospect}" saved.</b> As a Contact Group RM you can introduce all corporate products across the group — these bundles are designed to make that easy. Pick the one that best fits ${justCreated.prospect}'s profile and pitch it on your next call.</div>
-      </div>
-    ` : ''}
-
-    <div class="banner banner-info mb-2">
-      <div><b>How to use bundles.</b> Each bundle combines complementary products from across the group companies. The contact listed on each bundle is your single point of contact for pricing, configuration, and joint pitching support.</div>
-    </div>
-
-    <div class="grid-2">
-      ${BUNDLES.map(b => `
-        <div class="card" onclick="go('bundle-detail',{id:'${b.id}'})" style="cursor:pointer">
-          <div style="font-size:18px;font-weight:700">${b.name}</div>
-          <div class="small muted mb-2">${b.desc}</div>
-          <div style="font-size:12px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 8px">Includes</div>
-          ${b.products.map(pid => `<div class="pill" style="margin:2px 4px 2px 0">${product(pid).name}</div>`).join('')}
-          <div style="font-size:12px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 8px">Contact</div>
-          <div class="small">${b.contact} · <span class="muted">${b.email}</span></div>
-        </div>
-      `).join('')}
+    <div class="card" style="text-align:center;padding:48px 24px">
+      <div style="font-size:34px;opacity:0.4">◫</div>
+      <div style="font-size:16px;font-weight:600;margin-top:10px">No bundles configured yet</div>
+      <div class="small muted" style="margin-top:6px;max-width:460px;margin-left:auto;margin-right:auto">Bundles are intentionally empty for now. After creating a pipeline entry, RMs are taken to the <a onclick="go('catalogue')" style="color:var(--primary);cursor:pointer">Product Catalogue</a> to identify cross-sell opportunities. An Admin can re-introduce bundles later.</div>
     </div>
   `;
 }
@@ -3092,79 +3286,190 @@ function renderBundleDetail(id) {
   `;
 }
 
-/* CODE CATALOGUE — explains what each code prefix means */
+/* ADMIN & LISTS — manage dropdown sources, recipients, codes & access */
 function renderCodes() {
+  const u = me();
+  const canEdit = ['Admin','Head of Products'].includes(u.role);
+  const isAdmin = u.role === 'Admin';
+  const tab = STATE.params.tab || 'industries';
+  const tabs = [
+    ['industries','Industries'], ['products','Products'], ['egypt','Egypt company source'],
+    ['recipients','Notification recipients'], ['codes','Codes & access'],
+  ];
   return `
     <div class="page-head">
       <div>
-        <div class="page-title">Code Catalogue</div>
-        <div class="page-sub">Reference for merchant code prefixes — what each code tells you about the originating company</div>
+        <div class="page-title">Admin &amp; Lists</div>
+        <div class="page-sub">${canEdit ? 'Edit the dropdown sources, the notification list, and view codes & access.' : 'View the reference lists. Editing is restricted to Admin and Head of Products.'}</div>
       </div>
     </div>
 
-    <div class="banner banner-info mb-2">
-      <div><b>How merchant codes work.</b> Every merchant in the Master Ledger has a unique code. The prefix identifies which group company originally onboarded that merchant. The number after the prefix is a sequential ID within that company.<br><br>Example: <b>FACT-003</b> = the 3rd merchant onboarded by Contact Factoring.</div>
+    ${canEdit ? '' : '<div class="banner banner-info mb-2"><div>You have <b>view-only</b> access to these lists. Add/delete is available to Admin and Head of Products.</div></div>'}
+
+    <div class="adm-tabs">
+      ${tabs.map(([k,l]) => `<div class="adm-tab ${tab===k?'active':''}" onclick="go('codes',{tab:'${k}'})">${l}</div>`).join('')}
     </div>
 
+    ${tab === 'industries' ? admIndustries(canEdit) : ''}
+    ${tab === 'products' ? admProducts(canEdit) : ''}
+    ${tab === 'egypt' ? admEgypt(canEdit) : ''}
+    ${tab === 'recipients' ? admRecipients(isAdmin) : ''}
+    ${tab === 'codes' ? admCodes() : ''}
+  `;
+}
+
+function admIndustries(canEdit) {
+  return `
+    <div class="card">
+      <div class="card-title">Industries <span class="small muted">· ${INDUSTRIES.length} items · source: Industries document (auto-updates the New Entry dropdown)</span></div>
+      <table class="adm-table">
+        <thead><tr><th>Industry</th>${canEdit?'<th style="width:60px"></th>':''}</tr></thead>
+        <tbody>
+          ${INDUSTRIES.map(i => `<tr><td>${i.name}</td>${canEdit?`<td><span class="del-x" onclick="admDelIndustry('${i.id}')" title="Delete">✕</span></td>`:''}</tr>`).join('')}
+        </tbody>
+      </table>
+      ${canEdit ? `
+        <div class="adm-row-input">
+          <input id="adm-ind-name" type="text" placeholder="Add a new industry…">
+          <button class="btn btn-primary" onclick="admAddIndustry()">Add industry</button>
+        </div>` : ''}
+    </div>`;
+}
+
+function admProducts(canEdit) {
+  return `
+    <div class="card">
+      <div class="card-title">Products <span class="small muted">· ${PRODUCTS.length} items · source: Products document (feeds the catalogue & New Entry)</span></div>
+      <table class="adm-table">
+        <thead><tr><th>Product</th><th>Category</th>${canEdit?'<th style="width:60px"></th>':''}</tr></thead>
+        <tbody>
+          ${PRODUCTS.map(p => `<tr><td>${p.name}</td><td class="muted">${p.category||''}</td>${canEdit?`<td><span class="del-x" onclick="admDelProduct('${p.id}')" title="Delete">✕</span></td>`:''}</tr>`).join('')}
+        </tbody>
+      </table>
+      ${canEdit ? `
+        <div class="adm-row-input">
+          <input id="adm-prod-name" type="text" placeholder="New product name…">
+          <input id="adm-prod-cat" type="text" placeholder="Category" style="max-width:160px">
+          <button class="btn btn-primary" onclick="admAddProduct()">Add product</button>
+        </div>` : ''}
+    </div>`;
+}
+
+function admEgypt(canEdit) {
+  return `
+    <div class="card">
+      <div class="card-title">Egypt company source <span class="small muted">· ${EGYPT_COMPANIES.length} fallback entries</span></div>
+      <div class="banner banner-info mb-2"><div>The prospect-name dropdown queries the live <b>OpenCorporates Egypt</b> reconciliation API first; if it's unavailable, it falls back to this curated list. Add companies here to extend the fallback.</div></div>
+      <table class="adm-table">
+        <thead><tr><th>Company</th>${canEdit?'<th style="width:60px"></th>':''}</tr></thead>
+        <tbody>
+          ${EGYPT_COMPANIES.map(c => `<tr><td>${c.name}</td>${canEdit?`<td><span class="del-x" onclick="admDelEgypt('${c.id}')" title="Delete">✕</span></td>`:''}</tr>`).join('')}
+        </tbody>
+      </table>
+      ${canEdit ? `
+        <div class="adm-row-input">
+          <input id="adm-eg-name" type="text" placeholder="Add an Egyptian company to the fallback list…">
+          <button class="btn btn-primary" onclick="admAddEgypt()">Add company</button>
+        </div>` : ''}
+    </div>`;
+}
+
+function admRecipients(isAdmin) {
+  const groups = ['MD','C-Level','Branch Manager'];
+  return `
+    <div class="card">
+      <div class="card-title">Notification recipients <span class="small muted">· ${RECIPIENTS.length} people notified on every new prospect</span></div>
+      ${groups.map(g => `
+        <div style="font-size:12px;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px">${g} · ${RECIPIENTS.filter(r=>r.group===g).length}</div>
+        <table class="adm-table"><tbody>
+          ${RECIPIENTS.filter(r=>r.group===g).map(r => `<tr><td>${r.name}</td><td class="muted small">${r.email||'—'}</td></tr>`).join('')}
+        </tbody></table>
+      `).join('')}
+      ${isAdmin ? `
+        <div class="card-title mt-3" style="font-size:14px">Add a recipient (creates a login)</div>
+        <div class="adm-row-input">
+          <input id="adm-rec-name" type="text" placeholder="Full name">
+          <input id="adm-rec-email" type="email" placeholder="email@contact.eg">
+          <select id="adm-rec-group" style="max-width:160px">${groups.map(g=>`<option value="${g}">${g}</option>`).join('')}</select>
+          <button class="btn btn-primary" onclick="admAddRecipient()">Add</button>
+        </div>
+        <div class="hint small muted" style="margin-top:6px">New accounts get the default password <code>Contact@123</code>.</div>
+      ` : '<div class="hint small muted mt-2">Only the Admin can add or remove login accounts.</div>'}
+    </div>`;
+}
+
+function admCodes() {
+  return `
+    <div class="banner banner-info mb-2">
+      <div><b>How merchant codes work.</b> Every merchant has a unique code; the prefix identifies the originating company and the number is sequential. Example: <b>FACT-003</b> = 3rd merchant onboarded by Contact Factoring.</div>
+    </div>
     <div class="card" style="padding:0;overflow:hidden">
       <table class="tbl">
-        <thead>
-          <tr>
-            <th>Code Prefix</th>
-            <th>Company</th>
-            <th>Business focus</th>
-            <th class="num">Active merchants</th>
-            <th>Example codes</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Code Prefix</th><th>Company</th><th>Business focus</th><th class="num">Active merchants</th><th>Example codes</th></tr></thead>
         <tbody>
           ${COMPANIES.map(co => {
             const merchants = CLIENTS.filter(c => c.companyId === co.id);
             const examples = merchants.slice(0, 3).map(m => m.code).join(', ') || '—';
-            return `
-              <tr onclick="go('company-detail',{id:'${co.id}'})">
+            return `<tr onclick="go('company-detail',{id:'${co.id}'})">
                 <td><span style="display:inline-block;background:var(--primary-soft);color:var(--primary);padding:5px 12px;border-radius:5px;font-weight:700;font-size:14px">${co.code}-</span></td>
-                <td class="name">${co.name}</td>
-                <td class="muted small">${co.focus}</td>
-                <td class="num">${merchants.length}</td>
-                <td class="small muted">${examples}</td>
-              </tr>
-            `;
+                <td class="name">${co.name}</td><td class="muted small">${co.focus}</td>
+                <td class="num">${merchants.length}</td><td class="small muted">${examples}</td>
+              </tr>`;
           }).join('')}
         </tbody>
       </table>
     </div>
-
-    <div class="grid-2 mt-3">
-      <div class="card">
-        <div class="card-title">How a new code is generated</div>
-        <div class="small" style="line-height:1.7">
-          When a pipeline prospect is converted to an active merchant, the system:
-          <ol style="margin:10px 0 0 20px;line-height:1.8">
-            <li>Looks up which group company is responsible for the negotiation</li>
-            <li>Finds the highest existing sequential number for that company</li>
-            <li>Assigns the next number, padded to 3 digits (e.g. <b>FACT-005</b>)</li>
-            <li>Saves the new merchant in the Master Ledger with that code</li>
-          </ol>
-          <div class="mt-2">A merchant code is <b>permanent</b> — even if the merchant is later moved to the Good to Go list and re-engaged by a different company, the original code is preserved as the historic identifier.</div>
-        </div>
+    <div class="card mt-3">
+      <div class="card-title">Access & login codes</div>
+      <div class="small" style="line-height:1.8">
+        <b>All employees</b> in the directory (${RECIPIENTS.length} people) have login accounts and can insert pipeline entries.<br>
+        <b>Username</b> = the part of the work email before <code>@</code> (e.g. <code>john.saad</code> for John.Saad@Contact.eg).<br>
+        <b>Default password</b> = <code>Contact@123</code> for every seeded account.<br>
+        <b>Admin</b> = <code>doaa.orfy</code> (full edit rights over every tab and list).<br>
+        <b>Head of Products</b> = <code>d.elsayed</code> (validates entries; can edit lists).
       </div>
+    </div>`;
+}
 
-      <div class="card">
-        <div class="card-title">Quick lookup by prefix</div>
-        <div class="small muted mb-2">Click any prefix to jump to that company's profile:</div>
-        ${COMPANIES.map(co => `
-          <div onclick="go('company-detail',{id:'${co.id}'})" style="display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;cursor:pointer">
-            <span style="background:var(--primary-soft);color:var(--primary);padding:6px 14px;border-radius:5px;font-weight:700;min-width:80px;text-align:center">${co.code}-</span>
-            <div>
-              <div style="font-weight:500">${co.name}</div>
-              <div class="small muted">${CLIENTS.filter(c => c.companyId === co.id).length} active merchant${CLIENTS.filter(c => c.companyId === co.id).length === 1 ? '' : 's'}</div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
+/* ---- Admin list mutations (persisted via the normal state sync) ---- */
+function admAddIndustry() {
+  const el = document.getElementById('adm-ind-name'); const v = (el.value||'').trim();
+  if (!v) return; if (INDUSTRIES.some(i=>i.name.toLowerCase()===v.toLowerCase())) { alert('That industry already exists.'); return; }
+  INDUSTRIES.push({ id: 'ind_' + Date.now(), name: v }); paint();
+}
+function admDelIndustry(id) { if (!confirm('Delete this industry?')) return; INDUSTRIES = INDUSTRIES.filter(i=>i.id!==id); paint(); }
+function admAddProduct() {
+  const n = (document.getElementById('adm-prod-name').value||'').trim();
+  const c = (document.getElementById('adm-prod-cat').value||'').trim() || 'General';
+  if (!n) return;
+  PRODUCTS.push({ id: 'p_' + Date.now(), name: n, category: c, offeredBy: [], contact: '', email: '', desc: '' }); paint();
+}
+function admDelProduct(id) {
+  if (!confirm('Delete this product? It will also be removed from any entries that referenced it.')) return;
+  PRODUCTS = PRODUCTS.filter(p=>p.id!==id);
+  PIPELINE.forEach(p => { if (p.productsOfInterest) p.productsOfInterest = p.productsOfInterest.filter(x=>x!==id); });
+  CLIENTS.forEach(c => { if (c.productsSold) c.productsSold = c.productsSold.filter(x=>x!==id); });
+  paint();
+}
+function admAddEgypt() {
+  const el = document.getElementById('adm-eg-name'); const v = (el.value||'').trim();
+  if (!v) return; if (EGYPT_COMPANIES.some(c=>c.name.toLowerCase()===v.toLowerCase())) { alert('Already in the list.'); return; }
+  EGYPT_COMPANIES.push({ id: 'eg_' + Date.now(), name: v, jurisdiction: 'eg' }); paint();
+}
+function admDelEgypt(id) { if (!confirm('Remove from the fallback list?')) return; EGYPT_COMPANIES = EGYPT_COMPANIES.filter(c=>c.id!==id); paint(); }
+async function admAddRecipient() {
+  const name = (document.getElementById('adm-rec-name').value||'').trim();
+  const email = (document.getElementById('adm-rec-email').value||'').trim();
+  const group = document.getElementById('adm-rec-group').value;
+  if (!name || !email) { alert('Name and email are required.'); return; }
+  try {
+    const r = await fetch('/api/users', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, email, group }) });
+    const d = await r.json();
+    if (!r.ok) { alert(d.error || 'Could not add recipient.'); return; }
+    await loadState();
+    alert(`${name} added as ${group}. Login: ${d.user.username} / Contact@123`);
+    go('codes', { tab: 'recipients' });
+  } catch (e) { alert('Network error adding recipient.'); }
 }
 
 /* INBOX */
@@ -3262,6 +3567,15 @@ function wireAfterPaint() {
       }
     });
     $('#pn-visit')?.addEventListener('change', pnVisitChanged);
+    // Prospect directory lookup
+    $('#pn-prospect-search')?.addEventListener('input', pnProspectSearch);
+    $('#pn-prospect-search')?.addEventListener('focus', pnProspectSearch);
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#pn-prospect-search') && !e.target.closest('#pn-prospect-dropdown')) {
+        const dd = document.getElementById('pn-prospect-dropdown');
+        if (dd) dd.style.display = 'none';
+      }
+    });
   }
 }
 
@@ -3272,7 +3586,7 @@ let __dataLoaded = false;
 let __lastSavedJSON = null;
 
 function snapshot() {
-  return JSON.stringify({ clients: CLIENTS, pipeline: PIPELINE, notifications: NOTIFICATIONS });
+  return JSON.stringify({ clients: CLIENTS, pipeline: PIPELINE, notifications: NOTIFICATIONS, industries: INDUSTRIES, products: PRODUCTS, egyptCompanies: EGYPT_COMPANIES, recipients: RECIPIENTS });
 }
 
 async function loadState() {
@@ -3282,6 +3596,7 @@ async function loadState() {
   USERS = s.users; COMPANIES = s.companies; PRODUCTS = s.products;
   BUNDLES = s.bundles; CLIENTS = s.clients; PIPELINE = s.pipeline;
   NOTIFICATIONS = s.notifications;
+  INDUSTRIES = s.industries || []; EGYPT_COMPANIES = s.egyptCompanies || []; RECIPIENTS = s.recipients || [];
   STATE.userId = s.me.id;
   __dataLoaded = true;
   __lastSavedJSON = snapshot();
