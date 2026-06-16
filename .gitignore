@@ -7,3 +7,5 @@ cloudflared.exe
 cookies.txt
 reg.txt
 *.txt
+ghcli/
+gh.zip
