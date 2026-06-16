@@ -641,6 +641,7 @@ const STATE = {
 // Data is loaded from the server after authentication (see loadState()).
 let COMPANIES = [], USERS = [], PRODUCTS = [], BUNDLES = [], CLIENTS = [], PIPELINE = [], NOTIFICATIONS = [];
 let INDUSTRIES = [], EGYPT_COMPANIES = [], RECIPIENTS = [];
+let ADMIN_EMAIL_LOG = [], SMTP_CONFIGURED = false;
 
 /* ============================================================
    HELPERS
@@ -1394,14 +1395,16 @@ function requestAlignment(clientId) {
   const c = client(clientId);
   const u = me();
   const rm = user(c.rmId);
+  const myCo = u.companyId ? company(u.companyId).name : (u.role === 'Admin' ? 'Group Admin' : u.role);
   if (!confirm(`Send alignment request to ${rm.name} (${company(rm.companyId).code}) regarding ${c.name}?\n\n${rm.name} will be notified that you intend to approach this client and will coordinate with you before any direct contact.`)) return;
   NOTIFICATIONS.unshift({
     id: 'n_' + Date.now(),
     to: c.rmId,
     subject: `[Alignment Request] ${u.name} requests alignment on ${c.name}`,
-    body: `${u.name} (${company(u.companyId).name}) has requested alignment regarding ${c.name}.\n\nThis client is in your book. ${u.name} would like to coordinate before any approach to discuss potential cross-company opportunities.\n\nPlease reach out to ${u.name} at ${u.email}.`,
+    body: `${u.name} (${myCo}) has requested alignment regarding ${c.name}.\n\nThis client is in your book. ${u.name} would like to coordinate before any approach to discuss potential cross-company opportunities.\n\nPlease reach out to ${u.name} at ${u.email}.`,
     time: 'just now', read: false, link: `client-detail/${clientId}`
   });
+  notifyAdmin(`Alignment request: ${c.name}`, `${u.name} requested alignment with ${rm.name} regarding existing client ${c.name}.`, `client-detail/${clientId}`);
   alert(`Alignment request sent to ${rm.name}. They have been notified to coordinate with you before any approach.`);
 }
 
@@ -1843,6 +1846,21 @@ function notifyEntrant(p, subject, body) {
   NOTIFICATIONS.unshift({ id: 'n_' + ts + '_e', to, subject, body, time: 'just now', read: false, link: `pipeline-detail/${p.id}` });
   if (p.rmId && p.rmId !== to) NOTIFICATIONS.unshift({ id: 'n_' + ts + '_e2', to: p.rmId, subject, body, time: 'just now', read: false, link: `pipeline-detail/${p.id}` });
 }
+
+// Alert the Admin (Doaa) on every submitted request: in-app notification + real email (if SMTP configured) + server-side log.
+function notifyAdmin(subject, body, link) {
+  const admin = USERS.find(u => u.role === 'Admin');
+  const actor = me();
+  const fullBody = body + `\n\nSubmitted by: ${actor.name} (${actor.role}${actor.companyId ? ' · ' + (company(actor.companyId)||{}).code : ''})`;
+  if (admin) {
+    NOTIFICATIONS.unshift({ id: 'n_' + Date.now() + '_adm', to: admin.id, subject: '[Admin Alert] ' + subject, body: fullBody, time: 'just now', read: false, link: link || '' });
+  }
+  fetch('/api/notify-admin', {
+    method: 'POST', credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ subject: '[Contact Group] ' + subject, body: fullBody }),
+  }).catch(() => {});
+}
 function hopApproveValidation(id) {
   const p = pipeline(id); if (!p) return;
   const note = prompt('Optional approval note (visible to the RM):', '');
@@ -1882,6 +1900,7 @@ function resubmitValidation(id) {
   p.lastUpdate = todayLabel();
   addCommentToEntry(p, 'Resubmitted for validation.', 'note');
   NOTIFICATIONS.unshift({ id: 'n_' + Date.now() + '_hop', to: 'u_hop', subject: `[Validation Required] ${p.prospect} resubmitted`, body: `${me().name} resubmitted "${p.prospect}" for validation.`, time: 'just now', read: false, link: `pipeline-detail/${id}` });
+  notifyAdmin(`Entry resubmitted: ${p.prospect}`, `${me().name} resubmitted "${p.prospect}" for Head of Products validation.`, `pipeline-detail/${id}`);
   alert('Resubmitted to Head of Products for validation.');
   go('pipeline-detail', { id });
 }
@@ -2012,6 +2031,7 @@ function submitExtend(id) {
     body: `${user(p.enteredBy || p.rmId).name} has requested an extension on ${p.prospect}.\n\nReason:\n"${det}"\n\nSupporting document: ${fileName || 'None attached'}\n\nPlease review and approve or reject.`,
     time: 'just now', read: false, link: `pipeline-detail/${id}`
   });
+  notifyAdmin(`Extension request: ${p.prospect}`, `An extension request was submitted on ${p.prospect}.\n\nReason: "${det}"`, `pipeline-detail/${id}`);
   document.querySelector('.modal-bg')?.remove();
   alert('Submitted for Head of Products approval. Entry locked until decision.');
   paint();
@@ -2068,6 +2088,7 @@ function submitDone(id) {
     body: `${user(p.enteredBy || p.rmId).name} has marked ${p.prospect} as Done Deal.\n\nSold products / final terms:\n"${det}"\n\nSigned contract: ${fileName}\n\nPlease validate and approve to add to the Master Ledger.`,
     time: 'just now', read: false, link: `pipeline-detail/${id}`
   });
+  notifyAdmin(`Done Deal submitted: ${p.prospect}`, `A Done Deal was submitted for ${p.prospect}.\n\nSold products / terms: "${det}"\nSigned contract: ${fileName}`, `pipeline-detail/${id}`);
   document.querySelector('.modal-bg')?.remove();
   alert('Submitted for Head of Products approval. After approval the deal will be added to the Master Ledger automatically.');
   paint();
@@ -2324,6 +2345,7 @@ function submitEdit(id) {
     body: `${me().name} has requested edits to pipeline entry ${p.prospect}.\n\nReason:\n"${reason}"\n\nFields changed: ${Object.keys(changes).join(', ')}\n\nPlease review and approve or reject in the platform.`,
     time: 'just now', read: false, link: `pipeline-detail/${id}`
   });
+  notifyAdmin(`Edit request: ${p.prospect}`, `An edit request was submitted on ${p.prospect}.\n\nReason: "${reason}"\nFields changed: ${Object.keys(changes).join(', ')}`, `pipeline-detail/${id}`);
   document.querySelector('.modal-bg')?.remove();
   alert('Edit submitted for Head of Products approval. The entry is now locked.');
   paint();
@@ -2387,6 +2409,7 @@ function requestDelete(id) {
     body: `${me().name} has requested deletion of pipeline entry ${p.prospect}.\n\nReason:\n"${reason}"\n\nApprove or reject in the platform.`,
     time: 'just now', read: false, link: `pipeline-detail/${id}`
   });
+  notifyAdmin(`Delete request: ${p.prospect}`, `A deletion request was submitted for ${p.prospect}.\n\nReason: "${reason.trim()}"`, `pipeline-detail/${id}`);
   alert('Delete request submitted for Head of Products approval. The entry is locked until decision.');
   paint();
 }
@@ -3037,7 +3060,9 @@ function savePipeline() {
     });
   }
 
-  alert(`Prospect "${name}" saved and sent to the Head of Products for validation.\n\n${RECIPIENTS.length} leadership recipients were notified.\n\nNext: the Product Catalogue — review cross-sell products you can pitch to this prospect.`);
+  notifyAdmin(`New prospect submitted: ${name}`, `A new pipeline entry was submitted and is pending Head of Products validation.\n\nProspect: ${name}\nIndustry: ${ind}\nProducts: ${prodNames}\nEstimated Value: ${fmtMoneyFull(val)}\nCompany: ${company(coId).name}\nIn directory: ${notIncluded ? 'No (typed manually)' : 'Yes'}`, `pipeline-detail/${newP.id}`);
+
+  alert(`Prospect "${name}" saved and sent to the Head of Products for validation.\n\n${RECIPIENTS.length} leadership recipients were notified, and the admin received an email alert.\n\nNext: the Product Catalogue — review cross-sell products you can pitch to this prospect.`);
   STATE.justCreatedPipeline = newP.id;
   go('catalogue');
 }
@@ -3296,6 +3321,7 @@ function renderCodes() {
     ['industries','Industries'], ['products','Products'], ['egypt','Egypt company source'],
     ['recipients','Notification recipients'], ['codes','Codes & access'],
   ];
+  if (isAdmin) tabs.push(['email','Admin email log']);
   return `
     <div class="page-head">
       <div>
@@ -3315,7 +3341,28 @@ function renderCodes() {
     ${tab === 'egypt' ? admEgypt(canEdit) : ''}
     ${tab === 'recipients' ? admRecipients(isAdmin) : ''}
     ${tab === 'codes' ? admCodes() : ''}
+    ${tab === 'email' && isAdmin ? admEmailLog() : ''}
   `;
+}
+
+function admEmailLog() {
+  return `
+    <div class="card">
+      <div class="card-title">Admin email alerts <span class="small muted">· sent to ${'Doaa.Orfy@contact.eg'} on every submitted request</span></div>
+      <div class="banner ${SMTP_CONFIGURED ? 'banner-success' : 'banner-info'} mb-2">
+        <div>${SMTP_CONFIGURED
+          ? '<b>SMTP is configured.</b> Real emails are being delivered to the admin inbox, and every alert is also logged below and shown in the Admin in-app notifications.'
+          : '<b>In-app + logged mode.</b> Every submission instantly alerts the admin in-app (see Notifications) and is logged below. To also deliver to a real mailbox, set the SMTP_* environment variables on the server (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS) — no code changes needed.'}</div>
+      </div>
+      ${(ADMIN_EMAIL_LOG && ADMIN_EMAIL_LOG.length) ? `
+        <table class="adm-table">
+          <thead><tr><th>When</th><th>From</th><th>Subject</th><th>Delivered</th></tr></thead>
+          <tbody>
+            ${ADMIN_EMAIL_LOG.slice(0,100).map(m => `<tr><td class="small muted">${(m.at||'').replace('T',' ').slice(0,16)}</td><td class="small">${m.from||'—'}</td><td>${m.subject||''}</td><td>${m.sent?'<span class="verified-tag">✓ sent</span>':'<span class="small muted">logged</span>'}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="small muted" style="padding:10px 0">No alerts yet. Submit a request (new entry, extend, done deal, edit, delete) to generate one.</div>'}
+    </div>`;
 }
 
 function admIndustries(canEdit) {
@@ -3597,6 +3644,7 @@ async function loadState() {
   BUNDLES = s.bundles; CLIENTS = s.clients; PIPELINE = s.pipeline;
   NOTIFICATIONS = s.notifications;
   INDUSTRIES = s.industries || []; EGYPT_COMPANIES = s.egyptCompanies || []; RECIPIENTS = s.recipients || [];
+  ADMIN_EMAIL_LOG = s.adminEmailLog || []; SMTP_CONFIGURED = !!s.smtpConfigured;
   STATE.userId = s.me.id;
   __dataLoaded = true;
   __lastSavedJSON = snapshot();

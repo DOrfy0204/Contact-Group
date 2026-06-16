@@ -2,10 +2,28 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const crypto = require('crypto');
 const path = require('path');
+const nodemailer = require('nodemailer');
 const { getStore, save, publicUser, bcrypt } = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// ---- Admin email notifications ----
+// A real SMTP transport is created only when SMTP_HOST is configured via env.
+// Without it, admin alerts still appear in-app and are logged server-side.
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'Doaa.Orfy@contact.eg';
+let mailer = null;
+if (process.env.SMTP_HOST) {
+  mailer = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: parseInt(process.env.SMTP_PORT || '587', 10),
+    secure: process.env.SMTP_SECURE === 'true',
+    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+  });
+  console.log('SMTP configured — admin emails will be sent to', ADMIN_EMAIL);
+} else {
+  console.log('SMTP not configured — admin alerts are in-app + logged (set SMTP_HOST to enable real email).');
+}
 
 app.use(express.json({ limit: '4mb' }));
 app.use(cookieParser());
@@ -123,6 +141,8 @@ app.get('/api/state', requireAuth, (req, res) => {
     industries: store.data.industries || [],
     egyptCompanies: store.data.egyptCompanies || [],
     recipients: store.data.recipients || [],
+    adminEmailLog: (req.user.role === 'Admin') ? (store.data.adminEmailLog || []) : [],
+    smtpConfigured: !!mailer,
   });
 });
 
@@ -178,6 +198,36 @@ function saveState(req, res) {
 }
 app.put('/api/state', requireAuth, saveState);
 app.post('/api/state', requireAuth, saveState);
+
+// Admin email notification — called whenever any user submits a request.
+// Logs the message and sends a real email if SMTP is configured.
+app.post('/api/notify-admin', requireAuth, async (req, res) => {
+  const { subject, body } = req.body || {};
+  const store = getStore();
+  store.data.adminEmailLog = store.data.adminEmailLog || [];
+  const entry = {
+    id: 'mail_' + crypto.randomBytes(4).toString('hex'),
+    to: ADMIN_EMAIL,
+    from: req.user.email || req.user.username,
+    subject: subject || '(no subject)',
+    body: body || '',
+    at: new Date().toISOString(),
+    sent: false,
+  };
+  if (mailer) {
+    try {
+      await mailer.sendMail({
+        from: process.env.SMTP_FROM || ('Contact Group Platform <' + (process.env.SMTP_USER || 'no-reply@contact.eg') + '>'),
+        to: ADMIN_EMAIL, subject: entry.subject, text: entry.body,
+      });
+      entry.sent = true;
+    } catch (e) { entry.error = e.message; }
+  }
+  store.data.adminEmailLog.unshift(entry);
+  if (store.data.adminEmailLog.length > 500) store.data.adminEmailLog.length = 500;
+  save();
+  res.json({ ok: true, sent: entry.sent });
+});
 
 // Admin: create an employee login account (also becomes a notification recipient).
 app.post('/api/users', requireAuth, (req, res) => {
